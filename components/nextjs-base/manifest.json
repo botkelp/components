@@ -26,19 +26,19 @@
       "type": "docs",
       "label": "Next.js docs",
       "url": "https://nextjs.org/docs",
-      "verifiedAt": "2026-09-02"
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-releases",
-      "label": "next.js v16.3.4 release notes",
-      "url": "https://github.com/vercel/next.js/releases/tag/v16.3.4",
-      "verifiedAt": "2026-09-02"
+      "label": "next.js v16.5.1 release notes",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-examples",
       "label": "Official Next.js examples",
       "url": "https://github.com/vercel/next.js/tree/8ea76d64ca3931c1beccceb15d32df5d770f4957/examples",
-      "verifiedAt": "2026-09-02"
+      "verifiedAt": "2026-12-08"
     }
   ],
   "actions": [
