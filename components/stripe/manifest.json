@@ -1,7 +1,7 @@
 {
   "id": "stripe",
   "name": "Stripe Checkout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Stripe-hosted Checkout Session plus a signed webhook Route Handler for Next.js App Router. Packages pinned to stripe@23.2.0 and @stripe/stripe-js@10.5.0 (verified 2026-12-08).",
   "requires": [
     "nextjs-base"
