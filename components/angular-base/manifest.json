@@ -1,8 +1,9 @@
 {
   "id": "angular-base",
   "name": "Angular Base",
-  "version": "2.0.0",
-  "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",  "requires": [],
+  "version": "2.1.0",
+  "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",
+  "requires": [],
   "conflictsWith": [
     "nextjs-base",
     "vue-base",
@@ -57,7 +58,8 @@
       "label": "Official Angular CLI 22.3.0",
       "url": "https://github.com/angular/angular-cli/tree/22.3.0",
       "verifiedAt": "2026-12-08"
-    }  ],
+    }
+  ],
   "actions": [
     {
       "type": "create_file",
