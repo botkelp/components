@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # npm 10 (bundled with Node 22) fails on these pinned-only deps with
+      # "Cannot read properties of null (reading 'edgesOut')". npm 11 resolves them.
+      - run: npm install -g npm@11
       - run: npm install
       - run: npm run lint
       - run: npm test
