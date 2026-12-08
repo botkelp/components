@@ -2267,7 +2267,7 @@
   {
     "id": "stripe",
     "name": "Stripe Checkout",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Stripe-hosted Checkout Session plus a signed webhook Route Handler for Next.js App Router. Packages pinned to stripe@22.6.1 and @stripe/stripe-js@9.15.0 (verified 2026-09-06).",
     "requires": [
       "nextjs-base"
@@ -2365,7 +2365,7 @@
   {
     "id": "supabase-client",
     "name": "Supabase Database & Auth Client",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Adds browser/server Supabase clients (@supabase/ssr) and wraps the root layout in a SupabaseProvider via AST injection.",
     "requires": [
       "nextjs-base"
@@ -2553,7 +2553,7 @@
   {
     "id": "tailwind",
     "name": "Tailwind CSS",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Adds Tailwind CSS v4 (CSS-first config, no tailwind.config.ts) and replaces app/globals.css with the Tailwind import + theme tokens.",
     "requires": [
       "nextjs-base"
