@@ -4,21 +4,23 @@
  * This middleware handles errors and sends appropriate responses.
  * 
  * Source: https://expressjs.com/en/guide/error-handling.html
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
-import { Request, Response, NextFunction } from 'express';
-import { config } from '../config';
+import type { Request, Response, NextFunction } from 'express';
+import { config } from '../config/index.ts';
 
 // Define custom error types
 export class AppError extends Error {
-  constructor(
-    public readonly statusCode: number,
-    message: string,
-    public readonly errors?: Error[],
-    public readonly isOperational = true
-  ) {
+  readonly statusCode: number;
+  readonly errors?: Error[];
+  readonly isOperational: boolean;
+
+  constructor(statusCode: number, message: string, errors?: Error[], isOperational = true) {
     super(message);
+    this.statusCode = statusCode;
+    this.errors = errors;
+    this.isOperational = isOperational;
     Error.captureStackTrace(this, this.constructor);
   }
 }

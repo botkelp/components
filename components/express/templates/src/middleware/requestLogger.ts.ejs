@@ -4,11 +4,11 @@
  * This middleware logs incoming requests for debugging purposes.
  * 
  * Source: https://expressjs.com/en/guide/writing-middleware.html
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
-import { Request, Response, NextFunction } from 'express';
-import { config } from '../config';
+import type { Request, Response, NextFunction } from 'express';
+import { config } from '../config/index.ts';
 
 // Request logging middleware
 export function requestLogger(

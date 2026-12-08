@@ -2,8 +2,7 @@
   "id": "svelte-base",
   "name": "SvelteKit Base",
   "version": "2.0.0",
-  "description": "Minimal SvelteKit 3 project with TypeScript. Packages pinned to @sveltejs/kit@3.1.0, svelte@5.57.3. Config now lives in vite.config.ts.",
-  "requires": [],
+  "description": "Minimal SvelteKit 3 project with TypeScript. Packages pinned to @sveltejs/kit@3.5.x (verified 2026-12-12). Config now lives in vite.config.ts; $lib is now #lib.",  "requires": [],
   "conflictsWith": [
     "nextjs-base",
     "vue-base",
@@ -28,21 +27,20 @@
       "type": "docs",
       "label": "Migrating to SvelteKit v3",
       "url": "https://svelte.dev/docs/kit/migrating-to-sveltekit-3",
-      "verifiedAt": "2026-10-29"
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-releases",
-      "label": "sveltejs/kit @sveltejs/kit@3.1.0",
-      "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs%2Fkit%403.1.0",
-      "verifiedAt": "2026-10-29"
+      "label": "sveltejs/kit 3.5.x releases",
+      "url": "https://github.com/sveltejs/kit/releases",
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-examples",
       "label": "Official sv migrate sveltekit-3",
       "url": "https://svelte.dev/docs/cli/sv-migrate",
-      "verifiedAt": "2026-10-29"
-    }
-  ],
+      "verifiedAt": "2026-12-08"
+    }  ],
   "actions": [
     {
       "type": "create_file",

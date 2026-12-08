@@ -2,8 +2,7 @@
   "id": "angular-base",
   "name": "Angular Base",
   "version": "2.0.0",
-  "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.2.3, @angular/cli@22.2.5.",
-  "requires": [],
+  "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",  "requires": [],
   "conflictsWith": [
     "nextjs-base",
     "vue-base",
@@ -45,21 +44,20 @@
       "type": "docs",
       "label": "Angular update guide (v18 to v22 path)",
       "url": "https://angular.dev/update-guide",
-      "verifiedAt": "2026-10-29"
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-releases",
-      "label": "angular/angular v22.2.3",
-      "url": "https://github.com/angular/angular/releases/tag/v22.2.3",
-      "verifiedAt": "2026-10-29"
+      "label": "angular/angular v22.3.0",
+      "url": "https://github.com/angular/angular/releases/tag/22.3.0",
+      "verifiedAt": "2026-12-08"
     },
     {
       "type": "github-examples",
-      "label": "Official Angular CLI v22.2.x",
-      "url": "https://github.com/angular/angular-cli/releases/tag/v22.2.5",
-      "verifiedAt": "2026-10-29"
-    }
-  ],
+      "label": "Official Angular CLI 22.3.0",
+      "url": "https://github.com/angular/angular-cli/tree/22.3.0",
+      "verifiedAt": "2026-12-08"
+    }  ],
   "actions": [
     {
       "type": "create_file",

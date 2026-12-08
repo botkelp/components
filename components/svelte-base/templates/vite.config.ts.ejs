@@ -3,8 +3,7 @@
  *
  * Configuration now lives in the sveltekit() plugin options.
  * Source: https://svelte.dev/docs/kit/migrating-to-sveltekit-3
- * Verified: 2026-10-29
- */
+ * Verified: 2026-12-08 */
 
 import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -13,8 +12,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			alias: { '$lib': 'src/lib' },
-			adapter: adapter({
+			// `$lib` was renamed to `#lib` in SvelteKit 3.
+			alias: { '$lib': 'src/lib' },			adapter: adapter({
 				out: 'build',
 				precompress: true
 			})

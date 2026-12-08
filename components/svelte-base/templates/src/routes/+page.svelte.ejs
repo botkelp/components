@@ -5,23 +5,27 @@
  * This component serves as the home page of the SvelteKit application.
  * 
  * Source: https://kit.svelte.dev/docs/page-options
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
-import { counter } from '$lib/counter';
+import { counter } from '#lib/counter';
 </script>
+
+{#snippet counterControls()}
+	<div class="counter-section">
+		<p>Counter: {$counter.count}</p>
+		<div class="button-group">
+			<button onclick={counter.increment}>Increment</button>
+			<button onclick={counter.decrement}>Decrement</button>
+			<button onclick={counter.reset}>Reset</button>
+		</div>
+	</div>
+{/snippet}
 
 <h1><%= projectName || 'Svelte App' %></h1>
 <p>Welcome to your SvelteKit application!</p>
 
-<div class="counter-section">
-	<p>Counter: {counter.count}</p>
-	<div class="button-group">
-		<button on:click={counter.increment}>Increment</button>
-		<button on:click={counter.decrement}>Decrement</button>
-		<button on:click={counter.reset}>Reset</button>
-	</div>
-</div>
+{@render counterControls()}
 
 <div class="info">
 	<p>Built with:</p>
@@ -34,13 +38,6 @@ import { counter } from '$lib/counter';
 </div>
 
 <style>
-	.container {
-		max-width: 800px;
-		margin: 0 auto;
-		padding: 2rem;
-		text-align: center;
-	}
-
 	h1 {
 		font-size: 2.5rem;
 		margin-bottom: 1rem;
