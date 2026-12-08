@@ -1,8 +1,8 @@
 {
   "id": "nextjs-base",
   "name": "Next.js App Router Base",
-  "version": "2.3.1",
-  "description": "Minimal Next.js 16 App Router project: package.json, tsconfig, root layout and home page. Marks CSS as the only sideEffects. Every other component requires this one, directly or transitively. The generated CI pins npm 11, because npm 10 cannot resolve these pinned-only deps.",
+  "version": "2.4.0",
+  "description": "Minimal Next.js 16 App Router project: package.json, tsconfig, root layout and home page. Marks CSS as the only sideEffects. Every other component requires this one, directly or transitively. Generated CI pins npm 11: npm 10 (Node 22 default) cannot resolve this tree.",
   "requires": [],
   "provides": [
     "framework"
