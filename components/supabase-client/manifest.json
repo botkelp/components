@@ -1,7 +1,7 @@
 {
   "id": "supabase-client",
   "name": "Supabase Database & Auth Client",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Adds browser/server Supabase clients (@supabase/ssr) and wraps the root layout in a SupabaseProvider via AST injection.",
   "requires": [
     "nextjs-base"
@@ -72,8 +72,8 @@
       "targetFile": "package.json",
       "mergeData": {
         "dependencies": {
-          "@supabase/ssr": "0.12.5",
-          "@supabase/supabase-js": "2.113.0"
+          "@supabase/ssr": "0.12.7",
+          "@supabase/supabase-js": "2.120.0"
         }
       }
     }

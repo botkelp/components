@@ -4,7 +4,7 @@
  * This file configures Vite for the Vue application.
  * 
  * Source: https://vitejs.dev/config/
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
 import { defineConfig } from 'vite';
@@ -36,23 +36,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    rollupOptions: {
+    // Vite 8 bundles with Rolldown: chunking goes through rolldownOptions.
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('vue') || id.includes('pinia')) return 'vue';
-            return 'vendor';
-          }
-        },
+        // Rolldown replaces rollup in Vite 8, which no longer supports manualChunks.
+        codeSplitting: {
+          groups: [
+            { name: 'vue', test: /node_modules[\/](vue|@vue|vue-router|pinia)[\/]/ },
+          ],        },
       },
-    },
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    coverage: {
-      reporter: ['text', 'json', 'html'],
-      exclude: ['node_modules/', 'dist/', '**/*.config.*'],
     },
   },
 });

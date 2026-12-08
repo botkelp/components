@@ -1,7 +1,7 @@
 {
   "id": "prisma",
   "name": "Prisma ORM (PostgreSQL)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Adds Prisma ORM (v7, driver-adapter based) with a PostgreSQL datasource and a hot-reload-safe singleton PrismaClient for use in Next.js Server Components, Route Handlers, and Server Actions. Point DATABASE_URL at any hosted Postgres instance.",
   "requires": [
     "nextjs-base"
@@ -61,11 +61,11 @@
       "targetFile": "package.json",
       "mergeData": {
         "dependencies": {
-          "@prisma/client": "7.10.0",
-          "@prisma/adapter-pg": "7.10.0"
+          "@prisma/client": "7.10.1",
+          "@prisma/adapter-pg": "7.10.1"
         },
         "devDependencies": {
-          "prisma": "7.10.0",
+          "prisma": "7.10.1",
           "dotenv": "17.4.2"
         },
         "scripts": {

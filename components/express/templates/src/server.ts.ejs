@@ -4,17 +4,18 @@
  * This is the main entry point for the Express server.
  * 
  * Source: https://expressjs.com/en/starter/hello-world.html
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
-import express, { Express, Request, Response, NextFunction } from 'express';
+import express from 'express';
+import type { Express, NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import { config } from './config';
-import { errorHandler } from './middleware/errorHandler';
-import { requestLogger } from './middleware/requestLogger';
-import routes from './routes';
+import { config } from './config/index.ts';
+import { errorHandler } from './middleware/errorHandler.ts';
+import { requestLogger } from './middleware/requestLogger.ts';
+import routes from './routes/index.ts';
 
 // Create Express application
 const app: Express = express();

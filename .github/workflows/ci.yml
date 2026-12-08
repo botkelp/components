@@ -90,6 +90,12 @@ jobs:
         if: matrix.stack == 'node'
         with:
           node-version: "22"
+      # npm 10, which Node 22 ships, crashes on nextjs-base's pinned tree
+      # ("Cannot read properties of null (reading 'edgesOut')" in arborist
+      # #loadPeerSet). npm 11 resolves it. See #49.
+      - name: npm 11 (resolver fix)
+        if: matrix.stack == 'node'
+        run: npm install -g npm@11
       - uses: actions/setup-python@v7
         if: matrix.stack == 'python'
         with:

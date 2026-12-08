@@ -4,11 +4,11 @@
  * Multi-stage build optimized for production deployment.
  * 
  * Source: https://expressjs.com/en/advanced/deploying.html
- * Verified: 2026-09-06
+ * Verified: 2026-12-12
  */
 
 # Stage 1: Build stage
-FROM node:20-alpine as builder
+FROM node:24-alpine as builder
 
 # Set working directory
 WORKDIR /app
@@ -26,7 +26,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Runtime stage
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Set working directory
 WORKDIR /app

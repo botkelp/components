@@ -1,0 +1,28 @@
+// ESLint flat config (eslint 10). NestJS + TypeScript + Prettier.
+import globals from 'globals';
+import pluginJs from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import prettierConfig from 'eslint-config-prettier';
+import pluginPrettier from 'eslint-plugin-prettier';
+
+export default tseslint.config(
+  { ignores: ['dist', 'node_modules', 'coverage', 'eslint.config.js'] },
+  pluginJs.configs.recommended,
+  ...tseslint.configs.recommended,
+  prettierConfig,
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: { ...globals.node, ...globals.jest },
+    },
+    plugins: { prettier: pluginPrettier },
+    rules: {
+      'prettier/prettier': 'warn',
+      '@typescript-eslint/explicit-function-return-type': 'off',
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+);

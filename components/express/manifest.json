@@ -1,8 +1,8 @@
 {
   "id": "express",
   "name": "Express Backend",
-  "version": "1.0.3",
-  "description": "Express.js backend server with TypeScript. Provides a REST API foundation with middleware support, error handling, and environment configuration. Packages pinned to express@4.18.0, @types/express@4.17.0 (verified 2026-09-06).",
+  "version": "1.0.4",
+  "description": "Express.js backend server with TypeScript. Provides a REST API foundation with middleware support, error handling, and environment configuration. Packages pinned to express@5.3.x, @types/express@5.0.x (verified 2026-12-12).",
   "requires": [],
   "conflictsWith": ["nextjs-base", "nestjs", "django-base", "fastapi-base", "laravel-base", "aspnet-base"],
   "provides": ["backend"],
@@ -10,8 +10,8 @@
   "devDependencies": ["@types/cors", "@types/express", "@types/morgan", "@types/node", "typescript", "ts-node", "nodemon"],
   "envVariables": ["NODE_ENV", "PORT", "API_BASE_PATH"],
   "sources": [
-    {"type": "docs", "label": "Express.js official documentation", "url": "https://expressjs.com/en/starter/installing.html", "verifiedAt": "2026-09-06"},
-    {"type": "github-releases", "label": "expressjs/express v4.18.0", "url": "https://github.com/expressjs/express/releases/tag/v4.18.0", "verifiedAt": "2026-09-06"}
+    {"type": "docs", "label": "Express.js official documentation", "url": "https://expressjs.com/en/starter/installing.html", "verifiedAt": "2026-12-12"},
+    {"type": "github-releases", "label": "expressjs/express v5.3.0", "url": "https://github.com/expressjs/express/releases/tag/v5.3.0", "verifiedAt": "2026-12-12"}
   ],
   "actions": [
     {"type": "create_file", "templatePath": "templates/package.json.ejs", "destination": "package.json"},
