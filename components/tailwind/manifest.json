@@ -1,7 +1,7 @@
 {
   "id": "tailwind",
   "name": "Tailwind CSS",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Adds Tailwind CSS v4 (CSS-first config, no tailwind.config.ts) and replaces app/globals.css with the Tailwind import + theme tokens.",
   "requires": [
     "nextjs-base"
