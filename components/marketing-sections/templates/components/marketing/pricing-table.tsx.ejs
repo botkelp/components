@@ -1,0 +1,66 @@
+import Link from 'next/link';
+
+export type PricingPlan = {
+  name: string;
+  price: string;
+  cadence?: string;
+  description?: string;
+  features: string[];
+  href: string;
+  label?: string;
+  highlighted?: boolean;
+};
+
+export function PricingTable({
+  title,
+  introduction,
+  plans,
+  footnote,
+}: {
+  title: string;
+  introduction?: string;
+  plans: PricingPlan[];
+  footnote?: string;
+}) {
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-16">
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
+      {introduction ? <p className="mt-2 max-w-2xl text-slate-600">{introduction}</p> : null}
+      <div className="mt-8 grid gap-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <div
+            key={plan.name}
+            className={
+              plan.highlighted
+                ? 'rounded-xl border-2 border-emerald-700 p-6'
+                : 'rounded-xl border border-slate-200 p-6'
+            }
+          >
+            <h3 className="font-medium text-slate-900">{plan.name}</h3>
+            {plan.description ? <p className="mt-1 text-sm text-slate-600">{plan.description}</p> : null}
+            <p className="mt-4 text-3xl font-semibold text-slate-900">
+              {plan.price}
+              {plan.cadence ? <span className="text-base font-normal text-slate-500"> {plan.cadence}</span> : null}
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-slate-600">
+              {plan.features.map((feature) => (
+                <li key={feature}>✓ {feature}</li>
+              ))}
+            </ul>
+            <Link
+              href={plan.href}
+              className={
+                plan.highlighted
+                  ? 'mt-6 block rounded-lg bg-slate-900 px-4 py-2 text-center text-sm font-medium text-white hover:bg-slate-700'
+                  : 'mt-6 block rounded-lg border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:border-slate-500'
+              }
+            >
+              {plan.label ?? 'Choose'}
+            </Link>
+          </div>
+        ))}
+      </div>
+      {footnote ? <p className="mt-6 text-xs text-slate-500">{footnote}</p> : null}
+    </section>
+  );
+}

@@ -1,0 +1,101 @@
+{
+  "id": "legal-pages",
+  "name": "EU Legal Pages",
+  "version": "1.0.0",
+  "description": "Privacy policy, terms of service, cookie policy, GDPR data-rights page, disclaimer and a legal index, drafted around EU law (GDPR, ePrivacy, EU consumer rights). Ships a shared LegalPage shell and a lib/legal.ts config for the business details. Templates, not legal advice: fill the bracketed placeholders and have a lawyer review before publishing.",
+  "requires": [
+    "tailwind",
+    "nextjs-base"
+  ],
+  "provides": [
+    "legal",
+    "gdpr",
+    "privacy-policy",
+    "terms",
+    "cookie-policy",
+    "disclaimer",
+    "eu-law"
+  ],
+  "dependencies": [],
+  "devDependencies": [],
+  "envVariables": [],
+  "sources": [
+    {
+      "type": "docs",
+      "label": "GDPR full text (Regulation (EU) 2016/679)",
+      "url": "https://gdpr-info.eu/",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "docs",
+      "label": "ePrivacy Directive 2002/58/EC (cookies and consent)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "docs",
+      "label": "EU Consumer Rights Directive 2011/83/EU (withdrawal rights, Article 16 exceptions)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-releases",
+      "label": "Next.js v16.5.1 release notes",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-examples",
+      "label": "Official Next.js examples",
+      "url": "https://github.com/vercel/next.js/tree/8ea76d64ca3931c1beccceb15d32df5d770f4957/examples",
+      "verifiedAt": "2026-12-10"
+    }
+  ],
+  "actions": [
+    {
+      "type": "create_file",
+      "templatePath": "templates/lib/legal.ts.ejs",
+      "destination": "lib/legal.ts"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/components/legal-page.tsx.ejs",
+      "destination": "components/legal-page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/legal/page.tsx.ejs",
+      "destination": "app/legal/page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/privacy/page.tsx.ejs",
+      "destination": "app/privacy/page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/terms/page.tsx.ejs",
+      "destination": "app/terms/page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/cookies/page.tsx.ejs",
+      "destination": "app/cookies/page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/gdpr/page.tsx.ejs",
+      "destination": "app/gdpr/page.tsx"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/disclaimer/page.tsx.ejs",
+      "destination": "app/disclaimer/page.tsx"
+    }
+  ],
+  "compatibility": {
+    "nextjs": ">=16 <17",
+    "react": ">=19 <20"
+  },
+  "status": "stable"
+}

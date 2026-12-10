@@ -1,0 +1,26 @@
+export type Feature = { title: string; description: string };
+
+export function FeatureGrid({
+  title,
+  introduction,
+  features,
+}: {
+  title: string;
+  introduction?: string;
+  features: Feature[];
+}) {
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-16">
+      <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
+      {introduction ? <p className="mt-2 max-w-2xl text-slate-600">{introduction}</p> : null}
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <div key={feature.title} className="rounded-xl border border-slate-200 p-5">
+            <h3 className="font-medium text-slate-900">{feature.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

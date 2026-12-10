@@ -1,0 +1,18 @@
+import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/site';
+
+/**
+ * List the public pages this site actually publishes. Keep private routes
+ * (/admin, /account, /api) out of the sitemap.
+ */
+const ROUTES = ['/', '/privacy', '/terms', '/cookies'];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+  return ROUTES.map((route) => ({
+    url: `${siteUrl}${route}`,
+    lastModified,
+    changeFrequency: route === '/' ? 'weekly' : 'yearly',
+    priority: route === '/' ? 1 : 0.5,
+  }));
+}

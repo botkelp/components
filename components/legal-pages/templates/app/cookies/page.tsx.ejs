@@ -1,0 +1,66 @@
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+export const metadata = { title: 'Cookie Policy' };
+
+export default function CookiesPage() {
+  return (
+    <LegalPage title="Cookie Policy">
+      <p>
+        This policy explains how {legal.businessName} uses cookies and similar technologies. Under
+        the ePrivacy Directive (2002/58/EC) and the GDPR, non-essential cookies are set only after
+        you give clear, informed consent. Refusing them must be as easy as accepting them, which is
+        why the banner offers an equally prominent &ldquo;Essential only&rdquo; button.
+      </p>
+
+      <h2>1. What cookies are</h2>
+      <p>
+        Cookies are small text files stored by your browser. They can keep you signed in, remember a
+        basket, measure how the site is used, or support advertising. Similar technologies such as
+        local storage are covered by the same rules.
+      </p>
+
+      <h2>2. Cookies we use</h2>
+      <ul>
+        <li>
+          <strong>Strictly necessary.</strong> Required to run the site: session, authentication,
+          basket, security and your cookie choice. These are set without consent because the service
+          cannot work without them.
+        </li>
+        <li>
+          <strong>Analytics (consent required).</strong> Aggregate statistics that help us improve
+          the site. They are not set until you choose &ldquo;Accept all&rdquo;.
+        </li>
+        <li>
+          <strong>Marketing (consent required).</strong> Used to measure campaigns or show relevant
+          offers. They are not set until you choose &ldquo;Accept all&rdquo;.
+        </li>
+      </ul>
+      <p>
+        A full list of cookie names, providers and lifetimes is maintained here as the site evolves.
+        Add each cookie your deployment actually sets, for example the session cookie from your auth
+        library and the cookies set by your analytics provider.
+      </p>
+
+      <h2>3. Your choice</h2>
+      <p>
+        The cookie banner records your choice and does not appear again until the choice expires.
+        Choose &ldquo;Essential only&rdquo; to refuse analytics and marketing cookies. To change your mind,
+        clear this site&rsquo;s data in your browser or use the consent control in the site footer, then
+        reload the page.
+      </p>
+
+      <h2>4. Browser controls</h2>
+      <p>
+        You can also block or delete cookies in your browser settings. Blocking strictly necessary
+        cookies may stop sign-in, checkout or the basket from working.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions about cookies or consent: {legal.contactEmail}. For personal data more generally,
+        see our <a href="/privacy">Privacy Policy</a> and <a href="/gdpr">Your Data Rights</a>.
+      </p>
+    </LegalPage>
+  );
+}

@@ -18,6 +18,7 @@ Each component's `manifest.json` now includes `compatibility` ranges (for exampl
 | [`braintree`](components/braintree/) | Braintree Web SDK | payments, billing | `types/braintree-web.d.ts`, `lib/braintree/client.ts`, `lib/braintree/hosted-fields.ts` |
 | [`clerk`](components/clerk/) | Clerk Authentication | authentication | `providers.tsx`, `proxy.ts`, `app/sign-in/[[...sign-in]]/page.tsx`, `app/sign-up/[[...sign-up]]/page.tsx`, `app/api/webhooks/clerk/route.ts` |
 | [`cloudflare-hosting`](components/cloudflare-hosting/) | Cloudflare Hosting | hosting | `wrangler.toml`, `.wranglerignore`, `CLOUDFLARE_README.md` |
+| [`cookie-consent`](components/cookie-consent/) | Cookie Consent (EU) | cookies, consent, gdpr, privacy | `lib/consent.ts`, `components/cookie-consent.tsx` |
 | [`core-js`](components/core-js/) | Core JS Polyfill | polyfill, browser-support | `lib/core-js.ts` |
 | [`day-js`](components/day-js/) | Day.js Date Library | date-time, utilities | `lib/dayjs.ts`, `types/dayjs.d.ts` |
 | [`django-base`](components/django-base/) | Django Base | backend | `requirements.txt`, `requirements-dev.txt`, `manage.py`, `myproject/settings.py`, `myproject/urls.py`, `myproject/wsgi.py`, `myproject/asgi.py`, `myapp/models.py`, … (17 files) |
@@ -28,6 +29,8 @@ Each component's `manifest.json` now includes `compatibility` ranges (for exampl
 | [`gcp-hosting`](components/gcp-hosting/) | Google Cloud Platform Hosting | hosting | `GCP_README.md`, `Dockerfile`, `.dockerignore` |
 | [`jquery`](components/jquery/) | jQuery | dom-manipulation, utilities | `lib/jquery.ts` |
 | [`laravel-base`](components/laravel-base/) | Laravel Base | backend | `composer.json`, `.env.example`, `.gitignore`, `artisan`, `bootstrap/app.php`, `bootstrap/providers.php`, `config/app.php`, `config/database.php`, … (21 files) |
+| [`legal-pages`](components/legal-pages/) | EU Legal Pages | legal, gdpr, privacy-policy, terms, cookie-policy, disclaimer, eu-law | `lib/legal.ts`, `components/legal-page.tsx`, `app/legal/page.tsx`, `app/privacy/page.tsx`, … (8 files) |
+| [`marketing-sections`](components/marketing-sections/) | Marketing Sections | marketing, landing-page, sections, hero, pricing, faq | `components/marketing/hero.tsx`, `components/marketing/feature-grid.tsx`, `components/marketing/pricing-table.tsx`, `components/marketing/faq.tsx`, … (5 files) |
 | [`mongodb`](components/mongodb/) | MongoDB Database | database | `docker-compose.yml`, `.env.example`, `lib/mongodb.ts` |
 | [`mysql`](components/mysql/) | MySQL Database | database | `docker-compose.yml`, `.env.example`, `prisma/schema.prisma` |
 | [`navbar`](components/navbar/) | Navbar | navigation | `components/navbar.tsx` |
@@ -41,6 +44,7 @@ Each component's `manifest.json` now includes `compatibility` ranges (for exampl
 | [`railway-hosting`](components/railway-hosting/) | Railway Hosting | hosting | `railway.toml`, `.railwayignore`, `RAILWAY_README.md` |
 | [`recaptcha`](components/recaptcha/) | reCAPTCHA Widget | security, captcha | `components/recaptcha-widget.tsx`, `components/recaptcha-script.tsx` |
 | [`render-hosting`](components/render-hosting/) | Render Hosting | hosting | `render.yaml`, `.renderignore`, `RENDER_README.md` |
+| [`seo-basics`](components/seo-basics/) | SEO Basics | seo, sitemap, robots | `lib/site.ts`, `app/robots.ts`, `app/sitemap.ts` |
 | [`shadcn-ui`](components/shadcn-ui/) | Shadcn UI (Button, Card) | ui-components | `lib/utils.ts`, `components/ui/button.tsx`, `components/ui/card.tsx` |
 | [`sqlite`](components/sqlite/) | SQLite Database | database | `.env.example`, `prisma/schema.prisma` |
 | [`sqlserver`](components/sqlserver/) | SQL Server Database | database | `docker-compose.yml`, `.env.example` |

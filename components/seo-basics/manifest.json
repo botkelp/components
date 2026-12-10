@@ -1,0 +1,67 @@
+{
+  "id": "seo-basics",
+  "name": "SEO Basics",
+  "version": "1.0.0",
+  "description": "Canonical site URL helper plus App Router robots.txt and sitemap.xml routes. Edit the ROUTES array to list the pages you actually publish. Reads NEXT_PUBLIC_SITE_URL, falling back to localhost in development.",
+  "requires": [
+    "nextjs-base"
+  ],
+  "provides": [
+    "seo",
+    "sitemap",
+    "robots"
+  ],
+  "dependencies": [],
+  "devDependencies": [],
+  "envVariables": [
+    "NEXT_PUBLIC_SITE_URL"
+  ],
+  "sources": [
+    {
+      "type": "docs",
+      "label": "Next.js metadata files: robots and sitemap",
+      "url": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-releases",
+      "label": "Next.js v16.5.1 release notes",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "docs",
+      "label": "Google Search Central: sitemaps",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-examples",
+      "label": "Official Next.js examples",
+      "url": "https://github.com/vercel/next.js/tree/8ea76d64ca3931c1beccceb15d32df5d770f4957/examples",
+      "verifiedAt": "2026-12-10"
+    }
+  ],
+  "actions": [
+    {
+      "type": "create_file",
+      "templatePath": "templates/lib/site.ts.ejs",
+      "destination": "lib/site.ts"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/robots.ts.ejs",
+      "destination": "app/robots.ts"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/app/sitemap.ts.ejs",
+      "destination": "app/sitemap.ts"
+    }
+  ],
+  "compatibility": {
+    "nextjs": ">=16 <17",
+    "react": ">=19 <20"
+  },
+  "status": "stable"
+}

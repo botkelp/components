@@ -1,0 +1,32 @@
+import Link from 'next/link';
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+const DOCUMENTS = [
+  { href: '/privacy', title: 'Privacy Policy', description: 'What personal data we collect, why, and your rights under the GDPR.' },
+  { href: '/terms', title: 'Terms of Service', description: 'The rules that apply when you use this site, book with us or buy from us.' },
+  { href: '/cookies', title: 'Cookie Policy', description: 'Which cookies we use, what they do, and how to change your choice.' },
+  { href: '/gdpr', title: 'Your Data Rights', description: 'How to access, correct, export or delete your personal data.' },
+  { href: '/disclaimer', title: 'Disclaimer', description: 'The limits of the information published on this site.' },
+];
+
+export default function LegalIndexPage() {
+  return (
+    <LegalPage title="Legal information">
+      <p>
+        These documents explain how {legal.businessName} handles your data and the rules that
+        apply when you use this website. They are written for customers in the European Union.
+      </p>
+      <ul className="mt-6 space-y-4 [&_li]:mt-0">
+        {DOCUMENTS.map((doc) => (
+          <li key={doc.href} className="list-none rounded-lg border border-slate-200 p-4">
+            <Link href={doc.href} className="font-medium text-slate-900 underline">
+              {doc.title}
+            </Link>
+            <p className="mt-1 text-slate-600">{doc.description}</p>
+          </li>
+        ))}
+      </ul>
+    </LegalPage>
+  );
+}

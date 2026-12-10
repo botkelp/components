@@ -1,0 +1,61 @@
+{
+  "id": "cookie-consent",
+  "name": "Cookie Consent (EU)",
+  "version": "1.0.0",
+  "description": "Accessible cookie banner that follows the ePrivacy and GDPR consent rule: nothing non-essential is set before consent, and refusing is as easy as accepting. Stores the choice in localStorage, exposes hasConsent() for analytics and marketing code, and links to /cookies. Not auto-wired into layout.tsx.",
+  "requires": [
+    "tailwind"
+  ],
+  "provides": [
+    "cookies",
+    "consent",
+    "gdpr",
+    "privacy"
+  ],
+  "dependencies": [],
+  "devDependencies": [],
+  "envVariables": [],
+  "sources": [
+    {
+      "type": "docs",
+      "label": "ePrivacy Directive 2002/58/EC",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-releases",
+      "label": "Next.js v16.5.1 release notes",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "docs",
+      "label": "GDPR text",
+      "url": "https://gdpr-info.eu/",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-examples",
+      "label": "Official Next.js examples",
+      "url": "https://github.com/vercel/next.js/tree/8ea76d64ca3931c1beccceb15d32df5d770f4957/examples",
+      "verifiedAt": "2026-12-10"
+    }
+  ],
+  "actions": [
+    {
+      "type": "create_file",
+      "templatePath": "templates/lib/consent.ts.ejs",
+      "destination": "lib/consent.ts"
+    },
+    {
+      "type": "create_file",
+      "templatePath": "templates/components/cookie-consent.tsx.ejs",
+      "destination": "components/cookie-consent.tsx"
+    }
+  ],
+  "compatibility": {
+    "nextjs": ">=16 <17",
+    "react": ">=19 <20"
+  },
+  "status": "stable"
+}

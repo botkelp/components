@@ -1,0 +1,105 @@
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+export const metadata = { title: 'Privacy Policy' };
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy Policy">
+      <p>
+        This policy explains how {legal.businessName} ({legal.legalEntity}, company number{' '}
+        {legal.companyNumber}) collects and uses personal data. We are the data controller for the
+        personal data described here. You can reach us at {legal.contactEmail} or by post at{' '}
+        {legal.address}.
+      </p>
+
+      <h2>1. What we collect</h2>
+      <ul>
+        <li>
+          <strong>Booking and purchase data:</strong> name, email address, phone number, dates,
+          guest numbers, requests and order details.
+        </li>
+        <li>
+          <strong>Account data:</strong> email address, name and a securely hashed password if you
+          create an account.
+        </li>
+        <li>
+          <strong>Payment data:</strong> handled by {legal.paymentProvider}. We receive the result
+          of the payment and a payment reference, not your full card number.
+        </li>
+        <li>
+          <strong>Technical data:</strong> IP address, browser type, device information and server
+          logs needed to run and secure the site.
+        </li>
+        <li>
+          <strong>Cookie data:</strong> as described in our <a href="/cookies">Cookie Policy</a>.
+        </li>
+      </ul>
+
+      <h2>2. Why we use it and our legal bases</h2>
+      <ul>
+        <li>
+          <strong>To provide a booking or order (Article 6(1)(b) GDPR):</strong> taking payment,
+          confirming your stay or purchase, and answering your request.
+        </li>
+        <li>
+          <strong>To meet legal duties (Article 6(1)(c) GDPR):</strong> tax, accounting and
+          record-keeping obligations.
+        </li>
+        <li>
+          <strong>For our legitimate interests (Article 6(1)(f) GDPR):</strong> keeping the site
+          secure, preventing fraud, and improving our service. We balance these interests against
+          your rights.
+        </li>
+        <li>
+          <strong>With your consent (Article 6(1)(a) GDPR):</strong> analytics cookies and marketing
+          email. You can withdraw consent at any time.
+        </li>
+      </ul>
+
+      <h2>3. Who receives it</h2>
+      <p>
+        We share personal data only with service providers that process it on our behalf: hosting (
+        {legal.hostingProvider}), payments ({legal.paymentProvider}), database and authentication (
+        {legal.databaseProvider}), and email delivery. Each is bound by a data-processing agreement.
+        We may also disclose data where the law requires it or to establish or defend legal claims.
+      </p>
+
+      <h2>4. Transfers outside the EEA</h2>
+      <p>
+        Where a provider processes data outside the European Economic Area, we rely on an adequacy
+        decision (such as the EU-US Data Privacy Framework where applicable) or on European
+        Commission Standard Contractual Clauses, together with supplementary safeguards.
+      </p>
+
+      <h2>5. How long we keep it</h2>
+      <ul>
+        <li>Booking and transaction records: seven years, to meet tax and accounting rules.</li>
+        <li>Account data: until you delete your account, then as long as needed to meet legal duties.</li>
+        <li>Server and security logs: up to twelve months.</li>
+        <li>Marketing consent records: until you withdraw consent, plus a short proof-of-consent period.</li>
+      </ul>
+
+      <h2>6. Your rights</h2>
+      <p>
+        You have the right to access your data, correct it, delete it, restrict how we use it, receive
+        it in a portable format, object to processing based on legitimate interests, and withdraw
+        consent at any time. See <a href="/gdpr">Your Data Rights</a> for how to exercise them. You
+        can also complain to the {legal.supervisoryAuthority} or the data-protection authority in
+        your country of residence.
+      </p>
+
+      <h2>7. Automated decisions</h2>
+      <p>
+        We do not make decisions with legal or similarly significant effects about you based solely
+        on automated processing, including profiling.
+      </p>
+
+      <h2>8. Changes</h2>
+      <p>
+        We may update this policy when our services or the law change. The date at the top shows the
+        latest version, and material changes will be announced on this site.
+      </p>
+    </LegalPage>
+  );
+}

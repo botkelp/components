@@ -1,0 +1,65 @@
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+export const metadata = { title: 'Your Data Rights' };
+
+export default function GdprPage() {
+  return (
+    <LegalPage title="Your Data Rights">
+      <p>
+        If you are in the European Union or the European Economic Area, the GDPR gives you the
+        rights below. They are free to exercise, and we answer within one month unless the request
+        is complex, in which case we tell you why and may extend by up to two further months.
+      </p>
+
+      <h2>Your rights</h2>
+      <ul>
+        <li>
+          <strong>Access (Article 15):</strong> a copy of the personal data we hold about you and
+          information about how we use it.
+        </li>
+        <li>
+          <strong>Rectification (Article 16):</strong> correction of inaccurate or incomplete data.
+        </li>
+        <li>
+          <strong>Erasure (Article 17):</strong> deletion where we no longer need the data, you
+          withdraw consent, or the processing is unlawful. Legal retention duties can limit this.
+        </li>
+        <li>
+          <strong>Restriction (Article 18):</strong> a pause on processing while a dispute is
+          resolved.
+        </li>
+        <li>
+          <strong>Portability (Article 20):</strong> your data in a structured, machine-readable
+          format, where processing is based on consent or contract.
+        </li>
+        <li>
+          <strong>Objection (Article 21):</strong> object to processing based on legitimate
+          interests, including direct marketing.
+        </li>
+        <li>
+          <strong>Withdraw consent:</strong> at any time, without affecting processing that already
+          happened.
+        </li>
+        <li>
+          <strong>No automated decisions:</strong> you can ask for human review of a decision based
+          solely on automated processing that significantly affects you.
+        </li>
+      </ul>
+
+      <h2>How to make a request</h2>
+      <p>
+        Email {legal.contactEmail} from the address linked to your account, or write to{' '}
+        {legal.address}. Say which right you want to use and enough detail for us to find your data.
+        We may ask for proof of identity so that we do not disclose data to the wrong person.
+      </p>
+
+      <h2>Complaints</h2>
+      <p>
+        If you are unhappy with our response, you can complain to the {legal.supervisoryAuthority} (
+        <a href={legal.supervisoryAuthorityUrl}>{legal.supervisoryAuthorityUrl}</a>) or to the
+        supervisory authority in your EU country of residence.
+      </p>
+    </LegalPage>
+  );
+}

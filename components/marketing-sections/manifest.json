@@ -1,0 +1,40 @@
+{
+  "id": "marketing-sections",
+  "name": "Marketing Sections",
+  "version": "1.0.0",
+  "description": "Composable landing-page sections styled with Tailwind: hero, feature grid, pricing table, FAQ accordion and call to action. Content is passed as props, so the same sections fit any business without editing the components. Not auto-wired into a page.",
+  "requires": ["tailwind"],
+  "provides": ["marketing", "landing-page", "sections", "hero", "pricing", "faq"],
+  "dependencies": [],
+  "devDependencies": [],
+  "envVariables": [],
+  "sources": [
+    {
+      "type": "docs",
+      "label": "Next.js docs",
+      "url": "https://nextjs.org/docs",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-releases",
+      "label": "Next.js v16.5.1 release notes",
+      "url": "https://github.com/vercel/next.js/releases/tag/v16.5.1",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "type": "github-examples",
+      "label": "Official Next.js examples",
+      "url": "https://github.com/vercel/next.js/tree/8ea76d64ca3931c1beccceb15d32df5d770f4957/examples",
+      "verifiedAt": "2026-12-10"
+    }
+  ],
+  "actions": [
+    { "type": "create_file", "templatePath": "templates/components/marketing/hero.tsx.ejs", "destination": "components/marketing/hero.tsx" },
+    { "type": "create_file", "templatePath": "templates/components/marketing/feature-grid.tsx.ejs", "destination": "components/marketing/feature-grid.tsx" },
+    { "type": "create_file", "templatePath": "templates/components/marketing/pricing-table.tsx.ejs", "destination": "components/marketing/pricing-table.tsx" },
+    { "type": "create_file", "templatePath": "templates/components/marketing/faq.tsx.ejs", "destination": "components/marketing/faq.tsx" },
+    { "type": "create_file", "templatePath": "templates/components/marketing/cta.tsx.ejs", "destination": "components/marketing/cta.tsx" }
+  ],
+  "compatibility": { "nextjs": ">=16 <17", "react": ">=19 <20" },
+  "status": "stable"
+}

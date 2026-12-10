@@ -1,0 +1,88 @@
+/**
+ * Cookie consent, stored in localStorage and versioned so a policy change can
+ * ask again. Only analytics and marketing need consent; necessary cookies do
+ * not, but they are recorded too so the record shows what was chosen.
+ */
+export type CookieConsent = {
+  necessary: true;
+  analytics: boolean;
+  marketing: boolean;
+  version: number;
+  at: string;
+};
+
+export const CONSENT_STORAGE_KEY = 'cookie-consent';
+export const CONSENT_VERSION = 1;
+export const CONSENT_CHANGE_EVENT = 'cookie-consent-change';
+
+/*
+ * useSyncExternalStore must receive the same object until the stored value
+ * actually changes, so parse once per raw string and cache the result.
+ */
+let cachedRaw: string | null | undefined;
+let cachedConsent: CookieConsent | null = null;
+
+export function readConsent(): CookieConsent | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (raw === cachedRaw) return cachedConsent;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedConsent = null;
+      return null;
+    }
+    const parsed = JSON.parse(raw) as Partial<CookieConsent>;
+    if (parsed.version !== CONSENT_VERSION || typeof parsed.necessary !== 'boolean') {
+      cachedConsent = null;
+      return null;
+    }
+    cachedConsent = {
+      necessary: true,
+      analytics: parsed.analytics === true,
+      marketing: parsed.marketing === true,
+      version: CONSENT_VERSION,
+      at: typeof parsed.at === 'string' ? parsed.at : new Date().toISOString(),
+    };
+    return cachedConsent;
+  } catch {
+    cachedConsent = null;
+    return null;
+  }
+}
+
+export function subscribeConsent(onChange: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const handler = () => onChange();
+  window.addEventListener(CONSENT_CHANGE_EVENT, handler);
+  window.addEventListener('storage', handler);
+  return () => {
+    window.removeEventListener(CONSENT_CHANGE_EVENT, handler);
+    window.removeEventListener('storage', handler);
+  };
+}
+
+export function saveConsent(analytics: boolean, marketing: boolean): CookieConsent {
+  const consent: CookieConsent = {
+    necessary: true,
+    analytics,
+    marketing,
+    version: CONSENT_VERSION,
+    at: new Date().toISOString(),
+  };
+  if (typeof window !== 'undefined') {
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consent));
+    window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: consent }));
+  }
+  return consent;
+}
+
+export function hasConsent(category: 'analytics' | 'marketing'): boolean {
+  return readConsent()?.[category] === true;
+}
+
+export function clearConsent(): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+  window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: null }));
+}

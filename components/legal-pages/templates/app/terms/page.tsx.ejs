@@ -1,0 +1,77 @@
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+export const metadata = { title: 'Terms of Service' };
+
+export default function TermsPage() {
+  return (
+    <LegalPage title="Terms of Service">
+      <p>
+        These terms govern your use of this website and any booking or purchase you make through
+        it. They are supplied by {legal.businessName} ({legal.legalEntity}), {legal.address}. By
+        using the site you accept them.
+      </p>
+
+      <h2>1. The contract</h2>
+      <p>
+        A contract is formed when we confirm your booking or order by email. The confirmation sets
+        out what is included, the price and the cancellation terms that apply to your booking.
+      </p>
+
+      <h2>2. Prices and payment</h2>
+      <p>
+        Prices are shown in euro and include VAT where applicable. Payment is taken through{' '}
+        {legal.paymentProvider}. We do not store your full card details. If a payment fails, the
+        booking is not confirmed.
+      </p>
+
+      <h2>3. Cancellation and the right of withdrawal</h2>
+      <p>
+        Consumers in the EU normally have fourteen days to withdraw from a distance contract. Under
+        Article 16(l) of the Consumer Rights Directive 2011/83/EU, accommodation and other leisure
+        services supplied on a specific date are excluded from that right. Your booking is therefore
+        governed by the cancellation policy shown at checkout, which must be fair and clearly
+        explained before you pay.
+      </p>
+      <p>
+        Nothing in these terms limits the mandatory consumer rights you have under the law of your
+        country of residence in the EU.
+      </p>
+
+      <h2>4. Your responsibilities</h2>
+      <ul>
+        <li>Give accurate booking and contact details.</li>
+        <li>Follow the house rules and arrival times shown in your confirmation.</li>
+        <li>Pay for damage you cause through negligence or misuse, subject to fair wear and tear.</li>
+        <li>Do not use the site for unlawful purposes or attempt to disrupt it.</li>
+      </ul>
+
+      <h2>5. Our responsibilities</h2>
+      <p>
+        We provide the site and our services with reasonable care and skill. We are not liable for
+        losses that were not foreseeable when the contract was made, or for events outside our
+        reasonable control. Nothing in these terms excludes liability for death or personal injury
+        caused by negligence, for fraud, or for any liability that cannot be excluded by law.
+      </p>
+
+      <h2>6. Complaints and dispute resolution</h2>
+      <p>
+        Contact us first at {legal.supportEmail} and we will try to resolve the issue within
+        fourteen days. If we cannot, you may contact your national consumer authority or, where
+        available, a certified alternative dispute-resolution body. The European Commission&rsquo;s
+        Online Dispute Resolution platform closed on 20 July 2025, so we do not link to it.
+      </p>
+
+      <h2>7. Governing law</h2>
+      <p>
+        These terms are governed by the law of {legal.jurisdiction}, without affecting the
+        mandatory consumer protections of the EU country in which you live.
+      </p>
+
+      <h2>8. Changes</h2>
+      <p>
+        We may update these terms. The version in force when you book applies to that booking.
+      </p>
+    </LegalPage>
+  );
+}

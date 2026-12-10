@@ -1,0 +1,45 @@
+import { LegalPage } from '@/components/legal-page';
+import { legal } from '@/lib/legal';
+
+export const metadata = { title: 'Disclaimer' };
+
+export default function DisclaimerPage() {
+  return (
+    <LegalPage title="Disclaimer">
+      <p>
+        The information on this website is published by {legal.businessName} in good faith and for
+        general information. It does not constitute professional, legal, financial or medical
+        advice, and you should not rely on it as a substitute for advice from a qualified
+        professional.
+      </p>
+
+      <h2>Accuracy</h2>
+      <p>
+        We try to keep prices, availability and descriptions accurate, but mistakes can happen.
+        Where a clear error affects a booking or order, we will contact you before charging and you
+        may cancel without cost. Mandatory consumer rights are not affected.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        Links to third-party sites are provided for convenience. We do not control those sites and
+        are not responsible for their content, terms or privacy practices.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        To the extent permitted by law, we are not liable for indirect or consequential loss arising
+        from use of this website. Nothing in this disclaimer excludes liability for death or
+        personal injury caused by negligence, for fraud, or for any liability that cannot be
+        excluded or limited under applicable EU or national law.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        Unless stated otherwise, the text, images and design of this site belong to{' '}
+        {legal.legalEntity} or are used with permission. You may not copy or reuse them for
+        commercial purposes without our written consent.
+      </p>
+    </LegalPage>
+  );
+}

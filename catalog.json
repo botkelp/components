@@ -657,6 +657,49 @@
     ]
   },
   {
+    "id": "cookie-consent",
+    "name": "Cookie Consent (EU)",
+    "version": "1.0.0",
+    "description": "Accessible cookie banner that follows the ePrivacy and GDPR consent rule: nothing non-essential is set before consent, and refusing is as easy as accepting. Stores the choice in localStorage, exposes hasConsent() for analytics and marketing code, and links to /cookies. Not auto-wired into layout.tsx.",
+    "requires": [
+      "tailwind"
+    ],
+    "provides": [
+      "cookies",
+      "consent",
+      "gdpr",
+      "privacy"
+    ],
+    "dependencies": [],
+    "devDependencies": [],
+    "envVariables": [],
+    "files": [
+      {
+        "destination": "lib/consent.ts",
+        "template": "templates/lib/consent.ts.ejs"
+      },
+      {
+        "destination": "components/cookie-consent.tsx",
+        "template": "templates/components/cookie-consent.tsx.ejs"
+      }
+    ],
+    "compatibility": {
+      "nextjs": ">=16 <17",
+      "react": ">=19 <20"
+    },
+    "status": "stable",
+    "releases": [
+      {
+        "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      }
+    ]
+  },
+  {
     "id": "core-js",
     "name": "Core JS Polyfill",
     "version": "1.0.1",
@@ -1358,6 +1401,134 @@
         "compatibility": {
           "laravel": ">=11 <12",
           "php": ">=8.2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "legal-pages",
+    "name": "EU Legal Pages",
+    "version": "1.0.0",
+    "description": "Privacy policy, terms of service, cookie policy, GDPR data-rights page, disclaimer and a legal index, drafted around EU law (GDPR, ePrivacy, EU consumer rights). Ships a shared LegalPage shell and a lib/legal.ts config for the business details. Templates, not legal advice: fill the bracketed placeholders and have a lawyer review before publishing.",
+    "requires": [
+      "tailwind",
+      "nextjs-base"
+    ],
+    "provides": [
+      "legal",
+      "gdpr",
+      "privacy-policy",
+      "terms",
+      "cookie-policy",
+      "disclaimer",
+      "eu-law"
+    ],
+    "dependencies": [],
+    "devDependencies": [],
+    "envVariables": [],
+    "files": [
+      {
+        "destination": "lib/legal.ts",
+        "template": "templates/lib/legal.ts.ejs"
+      },
+      {
+        "destination": "components/legal-page.tsx",
+        "template": "templates/components/legal-page.tsx.ejs"
+      },
+      {
+        "destination": "app/legal/page.tsx",
+        "template": "templates/app/legal/page.tsx.ejs"
+      },
+      {
+        "destination": "app/privacy/page.tsx",
+        "template": "templates/app/privacy/page.tsx.ejs"
+      },
+      {
+        "destination": "app/terms/page.tsx",
+        "template": "templates/app/terms/page.tsx.ejs"
+      },
+      {
+        "destination": "app/cookies/page.tsx",
+        "template": "templates/app/cookies/page.tsx.ejs"
+      },
+      {
+        "destination": "app/gdpr/page.tsx",
+        "template": "templates/app/gdpr/page.tsx.ejs"
+      },
+      {
+        "destination": "app/disclaimer/page.tsx",
+        "template": "templates/app/disclaimer/page.tsx.ejs"
+      }
+    ],
+    "compatibility": {
+      "nextjs": ">=16 <17",
+      "react": ">=19 <20"
+    },
+    "status": "stable",
+    "releases": [
+      {
+        "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      }
+    ]
+  },
+  {
+    "id": "marketing-sections",
+    "name": "Marketing Sections",
+    "version": "1.0.0",
+    "description": "Composable landing-page sections styled with Tailwind: hero, feature grid, pricing table, FAQ accordion and call to action. Content is passed as props, so the same sections fit any business without editing the components. Not auto-wired into a page.",
+    "requires": [
+      "tailwind"
+    ],
+    "provides": [
+      "marketing",
+      "landing-page",
+      "sections",
+      "hero",
+      "pricing",
+      "faq"
+    ],
+    "dependencies": [],
+    "devDependencies": [],
+    "envVariables": [],
+    "files": [
+      {
+        "destination": "components/marketing/hero.tsx",
+        "template": "templates/components/marketing/hero.tsx.ejs"
+      },
+      {
+        "destination": "components/marketing/feature-grid.tsx",
+        "template": "templates/components/marketing/feature-grid.tsx.ejs"
+      },
+      {
+        "destination": "components/marketing/pricing-table.tsx",
+        "template": "templates/components/marketing/pricing-table.tsx.ejs"
+      },
+      {
+        "destination": "components/marketing/faq.tsx",
+        "template": "templates/components/marketing/faq.tsx.ejs"
+      },
+      {
+        "destination": "components/marketing/cta.tsx",
+        "template": "templates/components/marketing/cta.tsx.ejs"
+      }
+    ],
+    "compatibility": {
+      "nextjs": ">=16 <17",
+      "react": ">=19 <20"
+    },
+    "status": "stable",
+    "releases": [
+      {
+        "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
         }
       }
     ]
@@ -2072,6 +2243,54 @@
       {
         "destination": "RENDER_README.md",
         "template": "templates/RENDER_README.md.ejs"
+      }
+    ],
+    "compatibility": {
+      "nextjs": ">=16 <17",
+      "react": ">=19 <20"
+    },
+    "status": "stable",
+    "releases": [
+      {
+        "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      }
+    ]
+  },
+  {
+    "id": "seo-basics",
+    "name": "SEO Basics",
+    "version": "1.0.0",
+    "description": "Canonical site URL helper plus App Router robots.txt and sitemap.xml routes. Edit the ROUTES array to list the pages you actually publish. Reads NEXT_PUBLIC_SITE_URL, falling back to localhost in development.",
+    "requires": [
+      "nextjs-base"
+    ],
+    "provides": [
+      "seo",
+      "sitemap",
+      "robots"
+    ],
+    "dependencies": [],
+    "devDependencies": [],
+    "envVariables": [
+      "NEXT_PUBLIC_SITE_URL"
+    ],
+    "files": [
+      {
+        "destination": "lib/site.ts",
+        "template": "templates/lib/site.ts.ejs"
+      },
+      {
+        "destination": "app/robots.ts",
+        "template": "templates/app/robots.ts.ejs"
+      },
+      {
+        "destination": "app/sitemap.ts",
+        "template": "templates/app/sitemap.ts.ejs"
       }
     ],
     "compatibility": {
