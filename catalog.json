@@ -1685,18 +1685,29 @@
       "rxjs"
     ],
     "devDependencies": [
+      "@eslint/js",
       "@nestjs/cli",
       "@nestjs/schematics",
       "@nestjs/testing",
+      "@swc/core",
+      "@swc/jest",
       "@types/express",
       "@types/jest",
       "@types/node",
+      "@types/supertest",
+      "eslint",
+      "eslint-config-prettier",
+      "eslint-plugin-prettier",
+      "globals",
       "jest",
-      "ts-jest",
+      "prettier",
+      "source-map-support",
+      "supertest",
       "ts-loader",
       "ts-node",
       "tsconfig-paths",
-      "typescript"
+      "typescript",
+      "typescript-eslint"
     ],
     "envVariables": [
       "NODE_ENV",
