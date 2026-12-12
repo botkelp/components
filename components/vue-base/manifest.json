@@ -1,7 +1,7 @@
 {
   "id": "vue-base",
   "name": "Vue Base",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Vue.js frontend project with Vue 3.5, Vite 8, Pinia 4, and Vue Router 5. Packages pinned to vue@3.5.47, vue-router@5.6.1, pinia@4.1.x, vite@8.4.x, vitest@5.1.x (verified 2026-12-12).",
   "requires": [],
   "conflictsWith": [

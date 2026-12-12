@@ -887,7 +887,7 @@
   {
     "id": "express",
     "name": "Express Backend",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Express.js backend server with TypeScript. Provides a REST API foundation with middleware support, error handling, and environment configuration. Packages pinned to express@5.3.x, @types/express@5.0.x (verified 2026-12-12).",
     "requires": [],
     "provides": [
@@ -1671,7 +1671,7 @@
   {
     "id": "nestjs",
     "name": "NestJS Backend",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "NestJS backend application with TypeScript, validation and Docker. Provides a production-shaped API foundation with global validation, exception filtering and configuration. Packages pinned to @nestjs/core@12.6.x (verified 2026-12-12).",
     "requires": [],
     "provides": [
@@ -2770,7 +2770,7 @@
   {
     "id": "vue-base",
     "name": "Vue Base",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "Vue.js frontend project with Vue 3, Vite, Pinia, and Vue Router. Provides a modern, reactive foundation for Vue applications with composition API. Packages pinned to vue@3.5.x, vite@8.4.x, pinia@4.1.x, vue-router@5.6.x (verified 2026-12-12).",
     "requires": [],
     "provides": [

@@ -1,7 +1,7 @@
 {
   "id": "express",
   "name": "Express Backend",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Express.js backend server with TypeScript. Provides a REST API foundation with middleware support, error handling, and environment configuration. Packages pinned to express@5.3.x, @types/express@5.0.x (verified 2026-12-12).",
   "requires": [],
   "conflictsWith": ["nextjs-base", "nestjs", "django-base", "fastapi-base", "laravel-base", "aspnet-base"],
