@@ -1024,6 +1024,13 @@
         "compatibility": {
           "node": ">=20"
         }
+      },
+      {
+        "version": "1.0.5",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
       }
     ]
   },
@@ -1860,6 +1867,13 @@
         "compatibility": {
           "node": ">=20"
         }
+      },
+      {
+        "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
       }
     ]
   },
@@ -2598,6 +2612,14 @@
           "nextjs": ">=16 <17",
           "react": ">=19 <20"
         }
+      },
+      {
+        "version": "1.1.2",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
       }
     ]
   },
@@ -2695,6 +2717,15 @@
       },
       {
         "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20",
+          "supabase_ssr": ">=0.12 <1"
+        }
+      },
+      {
+        "version": "2.1.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -3028,6 +3059,13 @@
       },
       {
         "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "vue": ">=3 <4"
+        }
+      },
+      {
+        "version": "2.1.1",
         "status": "stable",
         "compatibility": {
           "vue": ">=3 <4"
