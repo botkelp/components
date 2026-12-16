@@ -1,9 +1,28 @@
 /**
  * Server-only Stripe client.
- * Source: https://github.com/stripe/stripe-node/releases/tag/v22.6.1
+ * Source: https://github.com/stripe/stripe-node/releases/tag/v23.2.0
  * Docs: https://docs.stripe.com/checkout/quickstart?client=next
- * Verified 2026-09-06. Do not import this file in a Client Component.
+ * Verified 2026-12-16. Do not import this file in a Client Component.
+ *
+ * The client is created lazily on first use, not at module import: Next.js
+ * evaluates route modules while collecting configuration during `next build`,
+ * and constructing Stripe without STRIPE_SECRET_KEY throws ("Neither apiKey nor
+ * config.authenticator provided"). A fresh clone with placeholders, or with no
+ * .env.local yet, must still build; a real payment call without configuration
+ * fails here with an explicit message instead.
  */
 import Stripe from 'stripe';
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
+let cached: Stripe | undefined;
+
+export function getStripe(): Stripe {
+  if (cached) return cached;
+  const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
+  if (!secretKey) {
+    throw new Error(
+      'STRIPE_SECRET_KEY is not set. Add your Stripe secret key to .env.local before using checkout.',
+    );
+  }
+  cached = new Stripe(secretKey);
+  return cached;
+}
