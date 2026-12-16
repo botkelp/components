@@ -9,14 +9,14 @@
 import { Stripe } from 'stripe';
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
-import { stripe } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
 
 export async function POST(req: Request) {
   let event: Stripe.Event;
 
   try {
     const stripeSignature = (await headers()).get('stripe-signature');
-    event = stripe.webhooks.constructEvent(
+    event = getStripe().webhooks.constructEvent(
       await req.text(),
       stripeSignature as string,
       process.env.STRIPE_WEBHOOK_SECRET as string,
