@@ -3,7 +3,7 @@
     "id": "admin-dashboard-core",
     "name": "Admin Dashboard Core",
     "version": "1.0.0",
-    "description": "Minimal /admin shell: sidebar nav, a dashboard overview page, and a settings page that reads lib/admin-config.ts. Users/Billing/Audit Log/Security render as visibly disabled \"coming soon\" nav items, not fake pages. Config is read/written via BotKelp's get_admin_config/save_admin_config MCP tools, gated by your BotKelp API key \u2014 there is no separate admin login built in.",
+    "description": "Minimal /admin shell: sidebar nav, a dashboard overview page, and a settings page that reads lib/admin-config.ts. Users/Billing/Audit Log/Security render as visibly disabled \"coming soon\" nav items, not fake pages. Config is read/written via BotKelp's get_admin_config/save_admin_config MCP tools, gated by your BotKelp API key — there is no separate admin login built in.",
     "requires": [
       "tailwind"
     ],
@@ -168,6 +168,13 @@
         "compatibility": {
           "angular": ">=18 <19"
         }
+      },
+      {
+        "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "angular": ">=18 <19"
+        }
       }
     ]
   },
@@ -298,6 +305,13 @@
         "compatibility": {
           "dotnet": ">=8"
         }
+      },
+      {
+        "version": "1.0.6",
+        "status": "stable",
+        "compatibility": {
+          "dotnet": ">=8"
+        }
       }
     ]
   },
@@ -345,6 +359,14 @@
     "releases": [
       {
         "version": "2.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.1.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -598,6 +620,14 @@
     "releases": [
       {
         "version": "2.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.1.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -881,6 +911,14 @@
           "django": ">=5 <6",
           "python": ">=3.11"
         }
+      },
+      {
+        "version": "1.0.3",
+        "status": "stable",
+        "compatibility": {
+          "django": ">=5 <6",
+          "python": ">=3.11"
+        }
       }
     ]
   },
@@ -975,6 +1013,20 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
+      },
+      {
+        "version": "1.0.4",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
+      },
+      {
+        "version": "1.0.5",
         "status": "stable",
         "compatibility": {
           "node": ">=20"
@@ -1102,6 +1154,13 @@
         "compatibility": {
           "python": ">=3.11"
         }
+      },
+      {
+        "version": "1.1.0",
+        "status": "stable",
+        "compatibility": {
+          "python": ">=3.11"
+        }
       }
     ]
   },
@@ -1157,7 +1216,7 @@
     "id": "footer",
     "name": "Footer",
     "version": "1.0.1",
-    "description": "A simple site footer component, styled with Tailwind. Not auto-wired into layout.tsx \u2014 import it where needed, e.g. `import { Footer } from '@/components/footer'`.",
+    "description": "A simple site footer component, styled with Tailwind. Not auto-wired into layout.tsx — import it where needed, e.g. `import { Footer } from '@/components/footer'`.",
     "requires": [
       "tailwind"
     ],
@@ -1181,6 +1240,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -1242,7 +1309,7 @@
     "id": "jquery",
     "name": "jQuery",
     "version": "1.0.0",
-    "description": "Adds jQuery (v4.0.0) to the project. NOTE: Pairing jQuery's direct DOM manipulation with React's virtual DOM is an unusual combination for a generated app \u2014 real and sourceable regardless. jQuery provides cross-browser DOM manipulation, event handling, animation, and AJAX capabilities. Use sparingly in React applications and prefer React's declarative approach where possible.",
+    "description": "Adds jQuery (v4.0.0) to the project. NOTE: Pairing jQuery's direct DOM manipulation with React's virtual DOM is an unusual combination for a generated app — real and sourceable regardless. jQuery provides cross-browser DOM manipulation, event handling, animation, and AJAX capabilities. Use sparingly in React applications and prefer React's declarative approach where possible.",
     "requires": [
       "nextjs-base"
     ],
@@ -1397,6 +1464,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "laravel": ">=11 <12",
+          "php": ">=8.2"
+        }
+      },
+      {
+        "version": "1.0.3",
         "status": "stable",
         "compatibility": {
           "laravel": ">=11 <12",
@@ -1636,7 +1711,7 @@
     "id": "navbar",
     "name": "Navbar",
     "version": "1.0.0",
-    "description": "A responsive top navigation bar component, styled with Tailwind. Not auto-wired into layout.tsx \u2014 import it where needed, e.g. `import { Navbar } from '@/components/navbar'`.",
+    "description": "A responsive top navigation bar component, styled with Tailwind. Not auto-wired into layout.tsx — import it where needed, e.g. `import { Navbar } from '@/components/navbar'`.",
     "requires": [
       "tailwind"
     ],
@@ -1785,6 +1860,20 @@
         "compatibility": {
           "node": ">=20"
         }
+      },
+      {
+        "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
+      },
+      {
+        "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
       }
     ]
   },
@@ -1865,6 +1954,14 @@
     "releases": [
       {
         "version": "2.0.2",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.4.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2115,6 +2212,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.2",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2499,6 +2604,22 @@
           "nextjs": ">=16 <17",
           "react": ">=19 <20"
         }
+      },
+      {
+        "version": "1.1.1",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.1.2",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
       }
     ]
   },
@@ -2593,6 +2714,24 @@
           "react": ">=19 <20",
           "supabase_ssr": ">=0.12 <1"
         }
+      },
+      {
+        "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20",
+          "supabase_ssr": ">=0.12 <1"
+        }
+      },
+      {
+        "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20",
+          "supabase_ssr": ">=0.12 <1"
+        }
       }
     ]
   },
@@ -2673,6 +2812,13 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "svelte": ">=5 <6"
+        }
+      },
+      {
+        "version": "2.1.0",
         "status": "stable",
         "compatibility": {
           "svelte": ">=5 <6"
@@ -2759,6 +2905,14 @@
     "releases": [
       {
         "version": "2.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.1.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2898,6 +3052,20 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "vue": ">=3 <4"
+        }
+      },
+      {
+        "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "vue": ">=3 <4"
+        }
+      },
+      {
+        "version": "2.1.1",
         "status": "stable",
         "compatibility": {
           "vue": ">=3 <4"
