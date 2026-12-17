@@ -9,3 +9,7 @@
 5. PR CI runs `scripts/check_templates.py`, `scripts/check_version_bump.py`, then render+build for each base.
 
 Source comments belong in `.ts` / `.vue` / `.py` / `.cs`, not in machine-parsed files.
+
+## Freshness audit
+
+See [docs/FRESHNESS.md](docs/FRESHNESS.md). Run `python scripts/check_freshness.py` before proposing dependency pin upgrades. Reports are generated per run into `reports/` (gitignored); the workflow uploads them as artifacts and no sample report is committed.

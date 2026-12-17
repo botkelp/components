@@ -1649,7 +1649,7 @@
   {
     "id": "mongodb",
     "name": "MongoDB Database",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "MongoDB database integration via Docker and native driver. Includes Docker Compose configuration and connection utilities. No-ORM approach for maximum flexibility.",
     "requires": [
       "nextjs-base"
@@ -1687,6 +1687,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2379,7 +2387,7 @@
   {
     "id": "render-hosting",
     "name": "Render Hosting",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Render hosting configuration for Next.js applications. Includes render.yaml configuration and deployment documentation. Render provides simple, scalable cloud hosting with built-in databases, caching, and CI/CD.",
     "requires": [
       "nextjs-base"
@@ -2415,6 +2423,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
