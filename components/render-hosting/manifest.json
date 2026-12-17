@@ -1,7 +1,7 @@
 {
   "id": "render-hosting",
   "name": "Render Hosting",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Render hosting configuration for Next.js applications. Includes render.yaml configuration and deployment documentation. Render provides simple, scalable cloud hosting with built-in databases, caching, and CI/CD.",
   "requires": [
     "nextjs-base"
@@ -37,14 +37,14 @@
     },
     {
       "type": "github-releases",
-      "label": "rendercom/render-cli v1.0.0",
-      "url": "https://github.com/rendercom/render-cli/releases/tag/v1.0.0",
+      "label": "render-oss/cli v2.44.0",
+      "url": "https://github.com/render-oss/cli/releases/tag/v2.44.0",
       "verifiedAt": "2026-09-06"
     },
     {
       "type": "github-examples",
-      "label": "Render Next.js starter template",
-      "url": "https://github.com/rendercom/render-examples/tree/main/nextjs",
+      "label": "Render CLI source and release notes",
+      "url": "https://github.com/render-oss/cli",
       "verifiedAt": "2026-09-06"
     }
   ],

@@ -1,0 +1,60 @@
+name: Component freshness audit
+
+on:
+  schedule:
+    # Weekly, Monday 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "components/**/manifest.json"
+      - "scripts/check_freshness.py"
+      - "tests/test_freshness.py"
+      - ".github/workflows/freshness.yml"
+
+# Least-privilege GITHUB_TOKEN. The audit only reads upstream registries.
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Freshness audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install packaging
+
+      - name: Unit tests
+        run: python tests/test_freshness.py
+
+      - name: Run freshness checker
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/check_freshness.py
+
+      - name: Upload generated report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: freshness-report
+          path: |
+            reports/freshness.json
+            reports/SUMMARY.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f reports/SUMMARY.md ]; then
+            cat reports/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No report generated" >> "$GITHUB_STEP_SUMMARY"
+          fi
