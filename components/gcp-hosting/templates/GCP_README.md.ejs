@@ -50,7 +50,7 @@ gcloud run services describe nextjs-app --platform managed --region us-central1 
 
 The `Dockerfile` is configured for Next.js on Cloud Run:
 
-- **Node.js version**: 20.x
+- **Node.js version**: 22.x
 - **Port**: 3000 (default Next.js port)
 - **Optimized for production**: Multi-stage build
 
@@ -73,7 +73,7 @@ gcloud app browse
 Create an `app.yaml` file for App Engine:
 
 ```yaml
-runtime: nodejs20
+runtime: nodejs22
 service: nextjs-app
 
 instance_class: F2
@@ -206,7 +206,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - run: npm install
       - run: npm run build
       - uses: google-github-actions/setup-gcloud@v2
