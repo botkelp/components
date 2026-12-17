@@ -54,7 +54,7 @@
     "id": "angular-base",
     "name": "Angular Base",
     "version": "2.1.0",
-    "description": "Minimal Angular application with Angular CLI, TypeScript, and RxJS. Provides a foundation for Angular applications with component-based architecture. Packages pinned to @angular/core@22.3.x and @angular/cli@22.3.x (verified 2026-12-12).",
+    "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",
     "requires": [],
     "provides": [
       "framework"
@@ -129,6 +129,34 @@
         "template": "templates/src/app/app.component.html.ejs"
       },
       {
+        "destination": "src/app/app.component.css",
+        "template": "templates/src/app/app.component.css.ejs"
+      },
+      {
+        "destination": "src/app/pages/home/home.page.ts",
+        "template": "templates/src/app/pages/home/home.page.ts.ejs"
+      },
+      {
+        "destination": "src/app/pages/home/home.page.html",
+        "template": "templates/src/app/pages/home/home.page.html.ejs"
+      },
+      {
+        "destination": "src/app/pages/home/home.page.css",
+        "template": "templates/src/app/pages/home/home.page.css.ejs"
+      },
+      {
+        "destination": "src/app/pages/about/about.page.ts",
+        "template": "templates/src/app/pages/about/about.page.ts.ejs"
+      },
+      {
+        "destination": "src/app/pages/about/about.page.html",
+        "template": "templates/src/app/pages/about/about.page.html.ejs"
+      },
+      {
+        "destination": "src/app/pages/about/about.page.css",
+        "template": "templates/src/app/pages/about/about.page.css.ejs"
+      },
+      {
         "destination": "src/app/app.config.ts",
         "template": "templates/src/app/app.config.ts.ejs"
       },
@@ -155,10 +183,14 @@
       {
         "destination": ".browserslistrc",
         "template": "templates/.browserslistrc.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
-      "angular": ">=18 <19"
+      "angular": ">=22 <23"
     },
     "status": "stable",
     "releases": [
@@ -173,7 +205,7 @@
         "version": "2.1.0",
         "status": "stable",
         "compatibility": {
-          "angular": ">=18 <19"
+          "angular": ">=22 <23"
         }
       }
     ]
@@ -246,7 +278,7 @@
     ],
     "files": [
       {
-        "destination": "<%= projectName || 'AspNetCoreApp' %>.csproj",
+        "destination": "AspNetCoreApp.csproj",
         "template": "templates/aspnet-base.csproj.ejs"
       },
       {
@@ -292,6 +324,10 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -904,6 +940,10 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -1020,6 +1060,10 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -1171,6 +1215,18 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": "tests/__init__.py",
+        "template": "templates/tests/__init__.py.ejs"
+      },
+      {
+        "destination": "tests/test_app.py",
+        "template": "templates/tests/test_app.py.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -1506,6 +1562,10 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -1799,7 +1859,7 @@
     "id": "nestjs",
     "name": "NestJS Backend",
     "version": "2.1.1",
-    "description": "NestJS backend application with TypeScript, validation and Docker. Provides a production-shaped API foundation with global validation, exception filtering and configuration. Packages pinned to @nestjs/core@12.6.x (verified 2026-12-12).",
+    "description": "NestJS 12 backend project with TypeScript. Packages pinned to @nestjs/core@12.6.x (ESM packages; CommonJS apps continue to work via Node require(esm)).",
     "requires": [],
     "provides": [
       "backend"
@@ -1892,8 +1952,8 @@
         "template": "templates/.gitignore.ejs"
       },
       {
-        "destination": ".eslintrc.json",
-        "template": "templates/.eslintrc.json.ejs"
+        "destination": "eslint.config.mjs",
+        "template": "templates/eslint.config.mjs.ejs"
       },
       {
         "destination": ".prettierrc",
@@ -1910,10 +1970,14 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
-      "node": ">=20"
+      "node": ">=20.19"
     },
     "status": "stable",
     "releases": [
@@ -1935,7 +1999,7 @@
         "version": "2.1.1",
         "status": "stable",
         "compatibility": {
-          "node": ">=20"
+          "node": ">=20.19"
         }
       }
     ]
@@ -1944,7 +2008,7 @@
     "id": "nextjs-base",
     "name": "Next.js App Router Base",
     "version": "2.4.0",
-    "description": "Minimal Next.js 16 App Router project: package.json, tsconfig, root layout and home page. Marks CSS as the only sideEffects. Every other component requires this one, directly or transitively.",
+    "description": "Minimal Next.js 16 App Router project: package.json, tsconfig, root layout and home page. Marks CSS as the only sideEffects. Every other component requires this one, directly or transitively. Generated CI pins npm 11: npm 10 (Node 22 default) cannot resolve this tree.",
     "requires": [],
     "provides": [
       "framework"
@@ -2003,6 +2067,18 @@
       {
         "destination": "app/globals.css",
         "template": "templates/app/globals.css.ejs"
+      },
+      {
+        "destination": "lib/env.ts",
+        "template": "templates/lib/env.ts.ejs"
+      },
+      {
+        "destination": "tests/env.test.ts",
+        "template": "templates/tests/env.test.ts.ejs"
+      },
+      {
+        "destination": "vitest.config.mts",
+        "template": "templates/vitest.config.mts.ejs"
       },
       {
         "destination": ".github/workflows/ci.yml",
@@ -2818,7 +2894,7 @@
     "id": "svelte-base",
     "name": "SvelteKit Base",
     "version": "2.1.0",
-    "description": "Minimal SvelteKit project with TypeScript. Provides a foundation for Svelte applications with file-based routing and server-side rendering. Packages pinned to svelte@5.60.x, @sveltejs/kit@3.5.x (verified 2026-12-12).",
+    "description": "Minimal SvelteKit 3 project with TypeScript. Packages pinned to @sveltejs/kit@3.5.x (verified 2026-12-12). Config now lives in vite.config.ts; $lib is now #lib.",
     "requires": [],
     "provides": [
       "framework"
@@ -2842,10 +2918,6 @@
       {
         "destination": "tsconfig.json",
         "template": "templates/tsconfig.json.ejs"
-      },
-      {
-        "destination": "svelte.config.js",
-        "template": "templates/svelte.config.js.ejs"
       },
       {
         "destination": "vite.config.ts",
@@ -2882,6 +2954,10 @@
       {
         "destination": ".env.example",
         "template": "templates/.env.example.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -3004,7 +3080,7 @@
     "id": "vue-base",
     "name": "Vue Base",
     "version": "2.1.1",
-    "description": "Vue.js frontend project with Vue 3, Vite, Pinia, and Vue Router. Provides a modern, reactive foundation for Vue applications with composition API. Packages pinned to vue@3.5.x, vite@8.4.x, pinia@4.1.x, vue-router@5.6.x (verified 2026-12-12).",
+    "description": "Vue.js frontend project with Vue 3.5, Vite 8, Pinia 4, and Vue Router 5. Packages pinned to vue@3.5.47, vue-router@5.6.1, pinia@4.1.x, vite@8.4.x, vitest@5.1.x (verified 2026-12-12).",
     "requires": [],
     "provides": [
       "framework"
@@ -3104,8 +3180,8 @@
         "template": "templates/.prettierrc.ejs"
       },
       {
-        "destination": ".eslintrc.cjs",
-        "template": "templates/.eslintrc.cjs.ejs"
+        "destination": "eslint.config.js",
+        "template": "templates/eslint.config.js.ejs"
       },
       {
         "destination": "vitest.config.ts",
@@ -3122,6 +3198,10 @@
       {
         "destination": "README.md",
         "template": "templates/README.md.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
