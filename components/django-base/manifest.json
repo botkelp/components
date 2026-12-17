@@ -1,7 +1,7 @@
 {
   "id": "django-base",
   "name": "Django Base",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Django backend project with Python 3.11+. Provides a foundation for Django applications with models, views, URLs, and settings. Includes Docker configuration for PostgreSQL. Packages pinned to Django==5.2.20 (5.2 LTS; verified 2026-12-17).",
   "requires": [],
   "conflictsWith": [

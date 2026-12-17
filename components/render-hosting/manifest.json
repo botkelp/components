@@ -1,7 +1,7 @@
 {
   "id": "render-hosting",
   "name": "Render Hosting",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Render hosting configuration for Next.js applications. Includes render.yaml configuration and deployment documentation. Render provides simple, scalable cloud hosting with built-in databases, caching, and CI/CD.",
   "requires": [
     "nextjs-base"

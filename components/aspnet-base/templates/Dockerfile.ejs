@@ -1,11 +1,9 @@
-/**
- * Dockerfile for ASP.NET Core Application
- * 
- * Multi-stage build optimized for production deployment.
- * 
- * Source: https://learn.microsoft.com/en-us/dotnet/core/docker/
- * Verified: 2026-09-06
- */
+# Dockerfile for ASP.NET Core Application
+#
+# Multi-stage build optimized for production deployment.
+#
+# Source: https://learn.microsoft.com/en-us/dotnet/core/docker/
+# Verified: 2026-09-06
 
 # Stage 1: Build stage
 FROM mcr.microsoft.com/dotnet/sdk:8.0 as build

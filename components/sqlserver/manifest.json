@@ -1,7 +1,7 @@
 {
   "id": "sqlserver",
   "name": "SQL Server Database",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Microsoft SQL Server database integration via Docker. Includes Docker Compose configuration and connection utilities. Use with Prisma or other ORMs that support SQL Server.",
   "requires": [
     "nextjs-base"
