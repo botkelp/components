@@ -697,8 +697,8 @@
   {
     "id": "cloudflare-hosting",
     "name": "Cloudflare Hosting",
-    "version": "1.0.1",
-    "description": "Cloudflare Pages and Workers hosting configuration for Next.js applications. Includes wrangler.toml configuration and deployment documentation. Cloudflare provides global CDN hosting with edge functions and serverless databases.",
+    "version": "2.0.0",
+    "description": "Cloudflare Pages hosting configuration for Next.js applications. Includes a Wrangler v4 wrangler.toml (wrangler 4.175.0, Node.js >= 22.19.0, compatibility_date 2026-12-17, nodejs_compat) and deployment documentation. Cloudflare provides global CDN hosting with Pages Functions and serverless databases.",
     "requires": [
       "nextjs-base"
     ],
@@ -744,6 +744,14 @@
       },
       {
         "version": "1.0.1",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.0.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",

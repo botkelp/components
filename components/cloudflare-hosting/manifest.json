@@ -1,8 +1,8 @@
 {
   "id": "cloudflare-hosting",
   "name": "Cloudflare Hosting",
-  "version": "1.0.1",
-  "description": "Cloudflare Pages and Workers hosting configuration for Next.js applications. Includes wrangler.toml configuration and deployment documentation. Cloudflare provides global CDN hosting with edge functions and serverless databases.",
+  "version": "2.0.0",
+  "description": "Cloudflare Pages hosting configuration for Next.js applications. Includes a Wrangler v4 wrangler.toml (wrangler 4.175.0, Node.js >= 22.19.0, compatibility_date 2026-12-17, nodejs_compat) and deployment documentation. Cloudflare provides global CDN hosting with Pages Functions and serverless databases.",
   "requires": [
     "nextjs-base"
   ],
@@ -30,25 +30,25 @@
       "type": "docs",
       "label": "Cloudflare Pages Next.js documentation",
       "url": "https://developers.cloudflare.com/pages/framework-guides/deploy-a-nextjs-site/",
-      "verifiedAt": "2026-09-06"
+      "verifiedAt": "2026-12-17"
     },
     {
       "type": "docs",
       "label": "Wrangler configuration reference",
-      "url": "https://developers.cloudflare.com/workers/wrangler/configuration/",
-      "verifiedAt": "2026-09-06"
+      "url": "https://developers.cloudflare.com/pages/functions/wrangler-configuration/",
+      "verifiedAt": "2026-12-17"
     },
     {
       "type": "github-releases",
-      "label": "cloudflare/wrangler v3.0.0",
-      "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler-v3.0.0",
-      "verifiedAt": "2026-09-06"
+      "label": "cloudflare/workers-sdk wrangler v4.175.0",
+      "url": "https://github.com/cloudflare/workers-sdk/releases/tag/wrangler-v4.175.0",
+      "verifiedAt": "2026-12-17"
     },
     {
       "type": "github-examples",
       "label": "Cloudflare Next.js template",
       "url": "https://github.com/cloudflare/next-on-pages",
-      "verifiedAt": "2026-09-06"
+      "verifiedAt": "2026-12-17"
     }
   ],
   "actions": [
@@ -72,7 +72,7 @@
       "targetFile": "package.json",
       "mergeData": {
         "devDependencies": {
-          "wrangler": "3.0.0"
+          "wrangler": "4.175.0"
         }
       }
     }
