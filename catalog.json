@@ -318,8 +318,8 @@
   {
     "id": "auth0",
     "name": "Auth0 Authentication",
-    "version": "2.1.0",
-    "description": "Auth0 authentication integration for Next.js App Router using the real @auth0/nextjs-auth0 v4 API: an Auth0Client instance, middleware-mounted auth routes (no custom route handler), and server-side session checks.",
+    "version": "2.1.1",
+    "description": "Auth0 authentication integration for Next.js App Router using the real @auth0/nextjs-auth0 v4 API: an Auth0Client instance, middleware-mounted auth routes (no custom route handler), and server-side session checks. Template comments now link the v4.33.0 README matching the pinned @auth0/nextjs-auth0 4.33.0.",
     "requires": [
       "nextjs-base"
     ],
@@ -367,6 +367,14 @@
       },
       {
         "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "2.1.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
