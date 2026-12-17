@@ -1,8 +1,8 @@
 {
   "id": "django-base",
   "name": "Django Base",
-  "version": "1.0.3",
-  "description": "Django backend project with Python 3.11+. Provides a foundation for Django applications with models, views, URLs, and settings. Includes Docker configuration for PostgreSQL. Packages pinned to Django==5.0.0 (verified 2026-09-06).",
+  "version": "1.1.0",
+  "description": "Django backend project with Python 3.11+. Provides a foundation for Django applications with models, views, URLs, and settings. Includes Docker configuration for PostgreSQL. Packages pinned to Django==5.2.20 (5.2 LTS; verified 2026-12-17).",
   "requires": [],
   "conflictsWith": [
     "nextjs-base",
@@ -27,25 +27,25 @@
     {
       "type": "docs",
       "label": "Django official documentation",
-      "url": "https://docs.djangoproject.com/en/5.0/",
+      "url": "https://docs.djangoproject.com/en/5.2/",
       "verifiedAt": "2026-09-06"
     },
     {
       "type": "docs",
       "label": "Django getting started guide",
-      "url": "https://docs.djangoproject.com/en/5.0/intro/tutorial01/",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/tutorial01/",
       "verifiedAt": "2026-09-06"
     },
     {
       "type": "github-releases",
-      "label": "django/django 5.0",
-      "url": "https://github.com/django/django/releases/tag/5.0",
+      "label": "django/django 5.2",
+      "url": "https://github.com/django/django/releases/tag/5.2.20",
       "verifiedAt": "2026-09-06"
     },
     {
       "type": "github-examples",
       "label": "Official Django project template",
-      "url": "https://github.com/django/django/tree/5.0/django/conf/project_template",
+      "url": "https://github.com/django/django/tree/5.2.20/django/conf/project_template",
       "verifiedAt": "2026-09-06"
     }
   ],
