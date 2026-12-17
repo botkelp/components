@@ -1,14 +1,12 @@
-/**
- * Dockerfile for FastAPI Application
- * 
- * Multi-stage build optimized for production deployment.
- * 
- * Source: https://fastapi.tiangolo.com/deployment/docker/
- * Verified: 2026-09-06
- */
+# Dockerfile for FastAPI Application
+#
+# Multi-stage build optimized for production deployment.
+#
+# Source: https://fastapi.tiangolo.com/deployment/docker/
+# Verified: 2026-09-06
 
 # Stage 1: Build stage
-FROM python:3.11-slim as builder
+FROM python:3.13-slim as builder
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -32,7 +30,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # Stage 2: Runtime stage
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \

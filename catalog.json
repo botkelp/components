@@ -1053,8 +1053,8 @@
   {
     "id": "fastapi-base",
     "name": "FastAPI Base",
-    "version": "1.1.0",
-    "description": "FastAPI backend project with Python 3.11+. Provides a modern, async-ready API foundation with automatic docs, dependency injection, and environment configuration. Packages pinned to fastapi==0.109.0, uvicorn==0.27.0 (verified 2026-09-06).",
+    "version": "1.1.1",
+    "description": "FastAPI backend project with Python 3.11+ (CI tests 3.11 and 3.13; Docker runs Python 3.13). Provides a modern, async-ready API foundation with automatic docs, dependency injection, and environment configuration. Packages pinned to fastapi==0.159.1, uvicorn[standard]==0.54.0 and pydantic==2.14.1 (verified 2026-12-17).",
     "requires": [],
     "provides": [
       "backend"
@@ -1173,6 +1173,13 @@
       },
       {
         "version": "1.1.0",
+        "status": "stable",
+        "compatibility": {
+          "python": ">=3.11"
+        }
+      },
+      {
+        "version": "1.1.1",
         "status": "stable",
         "compatibility": {
           "python": ">=3.11"
