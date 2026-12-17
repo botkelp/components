@@ -1,7 +1,7 @@
 {
   "id": "svelte-base",
   "name": "SvelteKit Base",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Minimal SvelteKit 3 project with TypeScript. Packages pinned to @sveltejs/kit@3.5.x (verified 2026-12-12). Config now lives in vite.config.ts; $lib is now #lib.",
   "requires": [],
   "conflictsWith": [

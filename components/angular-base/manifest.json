@@ -1,7 +1,7 @@
 {
   "id": "angular-base",
   "name": "Angular Base",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",
   "requires": [],
   "conflictsWith": [
