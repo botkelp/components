@@ -1,16 +1,25 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { useSupabase } from '@/components/supabase-provider';
+import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 
 export default function LoginPage() {
-  const supabase = useSupabase();
+  // Create the browser client lazily so /login can prerender without Supabase env keys.
+  const [supabase] = useState(() =>
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      ? createClient()
+      : null,
+  );
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!supabase) {
+      setStatus('error');
+      return;
+    }
     setStatus('sending');
     const { error } = await supabase.auth.signInWithOtp({
       email,
@@ -31,12 +40,18 @@ export default function LoginPage() {
           placeholder="you@example.com"
           className="rounded-md border border-slate-200 px-3 py-2"
         />
-        <Button type="submit" disabled={status === 'sending'}>
+        <Button type="submit" disabled={status === 'sending' || !supabase}>
           {status === 'sending' ? 'Sending link…' : 'Send magic link'}
         </Button>
       </form>
       {status === 'sent' && <p className="text-sm text-slate-600">Check your email for a login link.</p>}
-      {status === 'error' && <p className="text-sm text-red-600">Something went wrong. Try again.</p>}
+      {status === 'error' && (
+        <p className="text-sm text-red-600">
+          {supabase
+            ? 'Something went wrong. Try again.'
+            : 'Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to use Supabase.'}
+        </p>
+      )}
     </main>
   );
 }
