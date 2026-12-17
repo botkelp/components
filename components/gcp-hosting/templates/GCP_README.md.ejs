@@ -190,7 +190,7 @@ Set up continuous deployment with Cloud Build:
 
 ### GitHub Actions
 
-Use GitHub Actions for CI/CD:
+A generated CI workflow lives in `.github/workflows/ci.yml`: on every push and pull request it installs dependencies on Node 22 with a read-only token (`permissions: contents: read`) and runs `npm run build`. It does not deploy. To deploy from GitHub Actions, add a separate workflow with the Google Cloud credentials you control:
 
 ```yaml
 name: Deploy to GCP
