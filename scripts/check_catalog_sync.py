@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Fail if catalog.json's component versions or release history drift.
+"""Fail if catalog.json drifts from components/*/manifest.json.
 
 `catalog.json` is the published index agents read, and a component's version is
-the tpl cache key — `check_version_bump.py` exists precisely so that changed
+the tpl cache key - `check_version_bump.py` exists precisely so that changed
 templates force a new version "so tpl cache cannot reuse a stale hash". That
 guarantee is only worth anything if the version agents actually SEE is the
 bumped one. Nothing regenerated or checked catalog.json, so a bumped manifest
 left the catalog advertising the old version, and the cache-busting the version
 gate enforces was silently defeated for exactly the components that changed.
 
-Run with --fix to copy manifest versions into catalog.json. Add a missing
-current version to the component's releases list and rerun the gate.
+The catalog also duplicates the manifest's description, dependency lists,
+compatibility ranges, env variables, and file destinations. Those used to drift
+too (e.g. an Angular compatibility range left at >=18 <19 after the manifest
+moved to >=22 <23). This gate compares every manifest-derived field and the
+derived file list, not just the version.
+
+Run with --fix to copy manifest versions and manifest-derived fields into
+catalog.json (existing formatting and release history are preserved). Add a
+missing current version to the component's releases list and rerun the gate.
 """
 from __future__ import annotations
 
@@ -22,75 +29,148 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog.json"
 
+# Fields the catalog copies verbatim from the manifest.
+SYNCED_FIELDS = (
+    "name",
+    "version",
+    "description",
+    "requires",
+    "provides",
+    "dependencies",
+    "devDependencies",
+    "envVariables",
+    "compatibility",
+    "status",
+)
 
-def manifest_versions() -> dict[str, str]:
-    versions: dict[str, str] = {}
+
+def load_manifests() -> dict[str, dict]:
+    manifests: dict[str, dict] = {}
     for path in sorted((ROOT / "components").glob("*/manifest.json")):
-        data = json.loads(path.read_text())
-        versions[data["id"]] = data["version"]
-    return versions
+        data = json.loads(path.read_bytes().decode("utf-8"))
+        manifests[data["id"]] = data
+    return manifests
+
+
+def derived_files(manifest: dict) -> list[dict[str, str]]:
+    """The files list the catalog publishes for a component.
+
+    Only create_file actions produce files; their order matches the manifest.
+    """
+    return [
+        {"destination": action["destination"], "template": action["templatePath"]}
+        for action in manifest.get("actions", [])
+        if action.get("type") == "create_file"
+    ]
+
+
+def expected_entry(manifest: dict, existing: dict | None) -> dict:
+    """The catalog entry for a manifest, preserving fields not derived from it."""
+    entry = dict(existing or {})
+    entry["id"] = manifest["id"]
+    for field in SYNCED_FIELDS:
+        if field in manifest or field in entry:
+            entry[field] = manifest.get(field, entry.get(field))
+    entry["files"] = derived_files(manifest)
+    if existing is None:
+        entry["status"] = manifest.get("status", "stable")
+    return entry
+
+
+def sync_current_release(entry: dict, manifest: dict) -> None:
+    """Keep the release entry for the current version consistent with the manifest.
+
+    Historical releases keep their own compatibility/status; only the entry
+    whose version equals the manifest's current version is derived from it.
+    """
+    for release in entry.get("releases", []):
+        if isinstance(release, dict) and release.get("version") == manifest["version"]:
+            release["status"] = manifest.get("status", release.get("status", "stable"))
+            if manifest.get("compatibility") is not None:
+                release["compatibility"] = manifest["compatibility"]
+
+
+def field_diffs(manifest: dict, entry: dict) -> list[str]:
+    expected = expected_entry(manifest, entry)
+    diffs: list[str] = []
+    for field in SYNCED_FIELDS:
+        if entry.get(field) != expected.get(field):
+            diffs.append(field)
+    if entry.get("files") != expected["files"]:
+        diffs.append("files")
+    for release in entry.get("releases", []):
+        if isinstance(release, dict) and release.get("version") == manifest["version"]:
+            if manifest.get("compatibility") is not None and release.get("compatibility") != manifest["compatibility"]:
+                diffs.append("current release compatibility")
+            if release.get("status") != manifest.get("status", release.get("status")):
+                diffs.append("current release status")
+    return diffs
 
 
 def main() -> int:
     fix = "--fix" in sys.argv[1:]
-    wanted = manifest_versions()
-    catalog_text = CATALOG.read_text()
+    manifests = load_manifests()
+    catalog_text = CATALOG.read_bytes().decode("utf-8").replace("\r\n", "\n")
     catalog = json.loads(catalog_text)
 
-    drift: list[tuple[str, str, str]] = []
+    by_id = {entry.get("id"): entry for entry in catalog}
+    drift: list[tuple[str, list[str]]] = []
     missing_current_release: list[tuple[str, str]] = []
-    for entry in catalog:
-        cid = entry.get("id")
-        if cid not in wanted:
+
+    for cid, manifest in manifests.items():
+        entry = by_id.get(cid)
+        if entry is None:
+            drift.append((cid, ["<absent from catalog.json>"]))
             continue
-        if entry.get("version") != wanted[cid]:
-            drift.append((cid, entry.get("version"), wanted[cid]))
+        diffs = field_diffs(manifest, entry)
+        if diffs:
+            drift.append((cid, diffs))
         released_versions = {
             release.get("version")
             for release in entry.get("releases", [])
             if isinstance(release, dict)
         }
-        if wanted[cid] not in released_versions:
-            missing_current_release.append((cid, wanted[cid]))
+        if manifest["version"] not in released_versions:
+            missing_current_release.append((cid, manifest["version"]))
 
-    missing = sorted(set(wanted) - {e.get("id") for e in catalog})
-
-    if not drift and not missing and not missing_current_release:
-        print(f"catalog sync gate passed ({len(wanted)} components)")
-        return 0
+    unknown = sorted(set(by_id) - set(manifests))
 
     if fix and drift:
-        # Rewrite only the drifting version values, so the catalog's existing
-        # formatting (and everything else in it) is left byte-for-byte alone.
-        for cid, old, new in drift:
-            pattern = re.compile(
-                r'("id"\s*:\s*"%s"\s*,\s*"name"\s*:\s*"[^"]*"\s*,\s*"version"\s*:\s*)"%s"'
-                % (re.escape(cid), re.escape(old))
-            )
-            catalog_text, n = pattern.subn(r'\1"%s"' % new, catalog_text, count=1)
-            if n != 1:
-                print(f"could not rewrite {cid} in catalog.json", file=sys.stderr)
-                return 2
-            print(f"fixed {cid}: {old} -> {new}")
-        CATALOG.write_text(catalog_text)
+        for cid, diffs in drift:
+            if diffs == ["<absent from catalog.json>"]:
+                catalog.append(expected_entry(manifests[cid], None))
+            else:
+                existing = by_id[cid]
+                updated = expected_entry(manifests[cid], existing)
+                sync_current_release(updated, manifests[cid])
+                existing.clear()
+                existing.update(updated)
+            print(f"fixed {cid}: {', '.join(diffs)}")
+        # Formatting matches the committed catalog byte-for-byte (indent=2,
+        # ensure_ascii=False, trailing newline) and stays UTF-8 with LF endings
+        # regardless of the host platform's default text encoding.
+        CATALOG.write_bytes((json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
         drift = []
 
-    for cid, old, new in drift:
-        print(f"  - {cid}: catalog says {old}, manifest says {new}")
-    for cid in missing:
-        print(f"  - {cid}: in components/ but absent from catalog.json")
+    for cid, diffs in drift:
+        if diffs == ["<absent from catalog.json>"]:
+            print(f"  - {cid}: in components/ but absent from catalog.json")
+        else:
+            print(f"  - {cid}: catalog.json differs from manifest.json in: {', '.join(diffs)}")
+    for cid in unknown:
+        print(f"  - {cid}: in catalog.json but has no components/{cid}/manifest.json")
     for cid, version in missing_current_release:
         print(f"  - {cid}: current version {version} is absent from catalog releases")
 
-    if drift or missing or missing_current_release:
+    if drift or unknown or missing_current_release:
         print(
-            f"{len(drift) + len(missing) + len(missing_current_release)} "
-            "catalog drift failure(s). Run --fix for version mismatches and "
+            f"{len(drift) + len(unknown) + len(missing_current_release)} "
+            "catalog drift failure(s). Run --fix for version/field mismatches and "
             "add missing current versions to catalog.json releases."
         )
         return 1
 
-    print("catalog sync gate passed after --fix")
+    print(f"catalog sync gate passed ({len(manifests)} components)")
     return 0
 
 
