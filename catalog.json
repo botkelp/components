@@ -1359,8 +1359,8 @@
   {
     "id": "gcp-hosting",
     "name": "Google Cloud Platform Hosting",
-    "version": "1.0.1",
-    "description": "Google Cloud Platform hosting configuration for Next.js applications. Includes a Node 22 multi-stage Dockerfile, deployment documentation and CI/CD setup guidance for Cloud Run, App Engine, or Vertex AI. GCP provides scalable cloud hosting with extensive services.",
+    "version": "1.1.0",
+    "description": "Google Cloud Platform hosting configuration for Next.js applications. Includes a Node 22 multi-stage Dockerfile, a generated GitHub Actions CI workflow (Node 22, read-only token, npm install and build), deployment documentation and CI/CD setup guidance for Cloud Run, App Engine, or Vertex AI. GCP provides scalable cloud hosting with extensive services.",
     "requires": [
       "nextjs-base"
     ],
@@ -1387,6 +1387,10 @@
       {
         "destination": ".dockerignore",
         "template": "templates/.dockerignore.ejs"
+      },
+      {
+        "destination": ".github/workflows/ci.yml",
+        "template": "templates/github-workflows-ci.yml.ejs"
       }
     ],
     "compatibility": {
@@ -1405,6 +1409,14 @@
       },
       {
         "version": "1.0.1",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.1.0",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
