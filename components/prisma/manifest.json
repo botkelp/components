@@ -1,8 +1,8 @@
 {
   "id": "prisma",
   "name": "Prisma ORM (PostgreSQL)",
-  "version": "1.0.2",
-  "description": "Adds Prisma ORM (v7, driver-adapter based) with a PostgreSQL datasource and a hot-reload-safe singleton PrismaClient for use in Next.js Server Components, Route Handlers, and Server Actions. Point DATABASE_URL at any hosted Postgres instance.",
+  "version": "1.0.3",
+  "description": "Adds Prisma ORM (v7, driver-adapter based) with a PostgreSQL datasource and a hot-reload-safe singleton PrismaClient for use in Next.js Server Components, Route Handlers, and Server Actions. Point DATABASE_URL at any hosted Postgres instance. Overrides effect to 3.22.6 to avoid GHSA-7589-6fvf-x4pw (ReDoS in effect <=3.22.0 pulled in by @prisma/config 7.10.1).",
   "requires": [
     "nextjs-base"
   ],
@@ -72,6 +72,9 @@
           "postinstall": "prisma generate",
           "db:push": "prisma db push",
           "db:studio": "prisma studio"
+        },
+        "overrides": {
+          "effect": "3.22.6"
         }
       }
     }
