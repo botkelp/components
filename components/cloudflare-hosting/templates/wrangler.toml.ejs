@@ -1,66 +1,52 @@
-# Wrangler Configuration for Cloudflare Pages
+# Wrangler configuration for Cloudflare Pages (Wrangler v4)
 #
-# This file configures Cloudflare Pages deployment for your Next.js application.
+# Source: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+# Verified: 2026-12-17
 #
-# Source: https://developers.cloudflare.com/pages/framework-guides/deploy-a-nextjs-site/
-# Verified: 2026-09-06
+# Requires wrangler >= 4.175.0 and Node.js >= 22.19.0.
+# The presence of pages_build_output_dir marks this as a Pages project, so
+# Wrangler validates it with the Pages rules: use `wrangler pages deploy`
+# (not `wrangler deploy`). The old [site] / [deploy] / [functions] tables
+# and [build].watch were removed in v4 and are no longer accepted.
 
-# Cloudflare Pages configuration
+# Cloudflare Pages project name (lowercase letters, digits and dashes)
 name = "<%= projectName || 'nextjs-app' %>"
+
+# Output directory Cloudflare Pages serves (Next.js standalone build)
 pages_build_output_dir = ".next/standalone"
 
-# Build settings
+# Runtime compatibility for the Pages Functions runtime
+compatibility_date = "2026-12-17"
+compatibility_flags = ["nodejs_compat"]
+
+# Build settings for Git-connected Pages deploys. The Cloudflare dashboard
+# build settings take precedence when they are set there.
 [build]
 command = "npm run build"
-watch = { pattern = "**/*.{js,ts,jsx,tsx,css,json}", ignore = ["node_modules/**", ".next/**", ".out/**"] }
+watch_dir = "src"
 
-# Deployment settings
-[deploy]
-# The directory where your static assets are built
-publish = ".next/static"
-
-# Cloudflare Functions (Edge Functions)
-[functions]
-# Directory for Cloudflare Functions
-# functions_directory = "functions"
-
-# Environment variables
+# Environment variables available to Pages Functions at runtime
 [vars]
 NODE_ENV = "production"
 
-# Next.js specific variables
-# Uncomment and set these as needed
+# Next.js public variables (uncomment and set as needed, or use the
+# Cloudflare Pages dashboard under Settings > Environment variables)
 # NEXT_PUBLIC_BASE_URL = "https://your-app.pages.dev"
 # NEXT_PUBLIC_API_URL = "https://your-app.pages.dev/api"
 
-# KV namespace bindings (if using Cloudflare KV)
+# Optional bindings (uncomment and fill in; Pages validates these tables)
+# KV namespace
 # [[kv_namespaces]]
 # binding = "MY_KV"
 # id = "your-kv-namespace-id"
 
-# R2 bucket bindings (if using Cloudflare R2)
+# R2 bucket
 # [[r2_buckets]]
 # binding = "MY_BUCKET"
 # bucket_name = "your-bucket-name"
 
-# D1 database bindings (if using Cloudflare D1)
+# D1 database
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "your-database-name"
 # database_id = "your-database-id"
-
-# Durable Object bindings (if using Durable Objects)
-# [[durable_objects]]
-# name = "DO"
-# class_name = "DurableObject"
-
-# Site configuration
-[site]
-# Entry point for your application
-entry_point = "node"
-
-# Compatibility date for Cloudflare Workers
-compatibility_date = "2024-01-01"
-
-# Compatibility flags
-compatibility_flags = ["nodejs_compat"]

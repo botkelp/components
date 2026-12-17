@@ -1,6 +1,6 @@
 # Cloudflare Hosting Deployment Guide
 
-This project is configured for deployment on [Cloudflare Pages](https://pages.cloudflare.com) with support for Cloudflare Workers.
+This project is configured for deployment on [Cloudflare Pages](https://pages.cloudflare.com) with Pages Functions. The generated `wrangler.toml` targets Wrangler v4 (`wrangler` 4.175.0, Node.js >= 22.19.0).
 
 ## Quick Start
 
@@ -49,25 +49,30 @@ Set your environment variables in the Cloudflare Pages dashboard:
 
 For more control, you can deploy using Cloudflare Workers.
 
-#### Deploy with Wrangler
+#### Deploy with Wrangler (Pages project)
+
+`wrangler.toml` sets `pages_build_output_dir`, so Wrangler treats this as a Pages project. Build the app first, then deploy the generated static assets with `wrangler pages deploy`:
 
 ```bash
-# Deploy to Cloudflare Workers
-wrangler deploy
-
-# Deploy to a specific environment
-wrangler deploy --env production
+npm run build
+wrangler pages deploy .next/standalone --project-name your-app
 ```
+
+`wrangler deploy` is for Workers and is rejected for a Pages project unless you pass `--assets` or remove `pages_build_output_dir`. Wrangler 4 requires Node.js 22.19 or newer.
 
 ## Configuration
 
 The `wrangler.toml` file contains Cloudflare configuration:
 
-- **Project name**: Set in the `name` field
-- **Build command**: `npm run build`
-- **Build output directory**: `.next/standalone`
-- **Compatibility date**: `2024-01-01`
+- **Project name**: Set in the `name` field (lowercase letters, digits and dashes)
+- **Build command**: `npm run build` (in the `[build]` table; dashboard settings take precedence)
+- **Build watch directory**: `src` (in the `[build]` table)
+- **Build output directory**: `.next/standalone` (`pages_build_output_dir`)
+- **Compatibility date**: `2026-12-17`
 - **Compatibility flags**: `nodejs_compat` for Node.js compatibility
+- **Environment variables**: `NODE_ENV = "production"` in the `[vars]` table
+
+The old `[site]`, `[deploy]` and `[functions]` tables and `[build].watch` from Wrangler 3 are not accepted by Wrangler 4; use the keys above instead.
 
 ### Environment Variables in Wrangler
 
