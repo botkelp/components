@@ -1,7 +1,7 @@
 {
   "id": "mysql",
   "name": "MySQL Database",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MySQL database integration via Docker and Prisma ORM. Includes Docker Compose configuration and Prisma schema for MySQL. Pair with the existing prisma component for the ORM.",
   "requires": [
     "nextjs-base"

@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "components"
 BLOCK = re.compile(r"^/\*\*")
+JS_LINE_COMMENT = re.compile(r"^(?://|/\*|\*)")
 
 STRICT_SUFFIX = (
     ".json",
@@ -31,12 +32,46 @@ STRICT_SUFFIX = (
     "composer.lock.ejs",
 )
 
+# Output formats that do not understand JavaScript comments. Their rendered
+# files must not start with a /** ... */ block or // lines: Docker rejects
+# "unknown instruction: /**", YAML/TOML parsers reject the block, and ignore
+# files and .env examples would carry the comment literally.
+NON_JS_DESTINATIONS = {
+    "dockerfile",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+    "wrangler.toml",
+    "railway.toml",
+    "render.yaml",
+}
+NON_JS_SUFFIXES = (".md", ".xml", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".sh", ".hcl")
+
 
 def dest_is_strict(template_path: str, destination: str) -> bool:
     blob = f"{template_path} {destination}".lower()
     if destination.endswith(".csproj") or "<%= " in destination:
         return True
     return any(blob.endswith(s) or destination.endswith(s.replace(".ejs", "")) for s in STRICT_SUFFIX)
+
+
+def dest_is_non_js_config(destination: str) -> bool:
+    low = destination.lower()
+    name = low.rsplit("/", 1)[-1]
+    if name in NON_JS_DESTINATIONS or name.startswith(".env") or name.endswith("ignore"):
+        return True
+    return name.endswith(NON_JS_SUFFIXES)
+
+
+def first_non_empty_line(text: str) -> str:
+    for line in text.lstrip("\ufeff").splitlines():
+        stripped = line.strip()
+        if stripped:
+            return stripped
+    return ""
+
+
+def has_js_header(text: str) -> bool:
+    return bool(JS_LINE_COMMENT.match(first_non_empty_line(text)))
 
 
 def main() -> int:
@@ -68,6 +103,11 @@ def main() -> int:
             text = src.read_text(encoding="utf-8", errors="replace")
             if dest_is_strict(tmpl, dest) and BLOCK.match(text.lstrip("\ufeff")):
                 errors.append(f"{comp}: comment header on data file {tmpl} -> {dest}")
+            if dest_is_non_js_config(dest) and has_js_header(text):
+                errors.append(
+                    f"{comp}: JavaScript comment header on non-JS output {tmpl} -> {dest} "
+                    f"(use # comments for Dockerfile/compose/TOML/YAML/env/ignore files)"
+                )
 
     if errors:
         print(f"{len(errors)} template gate failure(s):")

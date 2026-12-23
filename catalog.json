@@ -53,7 +53,7 @@
   {
     "id": "angular-base",
     "name": "Angular Base",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "Minimal Angular 22 application with Angular CLI, TypeScript, and RxJS. Packages pinned to @angular/core@22.3.0, @angular/cli@22.3.0, typescript@6.0.3. Lint and test runners are not shipped; add one before relying on `npm test`.",
     "requires": [],
     "provides": [
@@ -207,6 +207,13 @@
         "compatibility": {
           "angular": ">=22 <23"
         }
+      },
+      {
+        "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "angular": ">=22 <23"
+        }
       }
     ]
   },
@@ -260,7 +267,7 @@
   {
     "id": "aspnet-base",
     "name": "ASP.NET Core Base",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "ASP.NET Core backend project with C# and .NET 8.0+. Provides a cross-platform, high-performance API foundation with dependency injection, middleware pipeline, and configuration management. Packages pinned to Microsoft.AspNetCore.App 8.0.0 (verified 2026-09-06).",
     "requires": [],
     "provides": [
@@ -344,6 +351,13 @@
       },
       {
         "version": "1.0.6",
+        "status": "stable",
+        "compatibility": {
+          "dotnet": ">=8"
+        }
+      },
+      {
+        "version": "1.0.7",
         "status": "stable",
         "compatibility": {
           "dotnet": ">=8"
@@ -683,7 +697,7 @@
   {
     "id": "cloudflare-hosting",
     "name": "Cloudflare Hosting",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Cloudflare Pages and Workers hosting configuration for Next.js applications. Includes wrangler.toml configuration and deployment documentation. Cloudflare provides global CDN hosting with edge functions and serverless databases.",
     "requires": [
       "nextjs-base"
@@ -722,6 +736,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -858,7 +880,7 @@
   {
     "id": "django-base",
     "name": "Django Base",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "Django backend project with Python 3.11+. Provides a foundation for Django applications with models, views, URLs, and settings. Includes Docker configuration for PostgreSQL. Packages pinned to Django==5.2.20 (5.2 LTS; verified 2026-12-17).",
     "requires": [],
     "provides": [
@@ -975,13 +997,21 @@
           "django": ">=5 <6",
           "python": ">=3.11"
         }
+      },
+      {
+        "version": "1.1.1",
+        "status": "stable",
+        "compatibility": {
+          "django": ">=5 <6",
+          "python": ">=3.11"
+        }
       }
     ]
   },
   {
     "id": "express",
     "name": "Express Backend",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Express.js backend server with TypeScript. Provides a REST API foundation with middleware support, error handling, and environment configuration. Dependencies are exact-pinned to express@5.3.0, helmet@8.3.1, cors@2.8.6, dotenv@18.0.10, morgan@1.12.1, @types/node@24.19.5, @types/express@5.0.6, @types/cors@2.8.19, @types/morgan@1.9.10 and typescript@6.0.3 (verified 2026-12-17).",
     "requires": [],
     "provides": [
@@ -1105,13 +1135,20 @@
         "compatibility": {
           "node": ">=20"
         }
+      },
+      {
+        "version": "1.1.2",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20"
+        }
       }
     ]
   },
   {
     "id": "fastapi-base",
     "name": "FastAPI Base",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "description": "FastAPI backend project with Python 3.11+ (CI tests 3.11 and 3.13; Docker runs Python 3.13). Provides a modern, async-ready API foundation with automatic docs, dependency injection, and environment configuration. Packages pinned to fastapi==0.159.1, uvicorn[standard]==0.54.0, pydantic==2.14.1 and sqlalchemy==2.1.6 (verified 2026-12-17).",
     "requires": [],
     "provides": [
@@ -1257,6 +1294,13 @@
       },
       {
         "version": "1.1.2",
+        "status": "stable",
+        "compatibility": {
+          "python": ">=3.11"
+        }
+      },
+      {
+        "version": "1.1.3",
         "status": "stable",
         "compatibility": {
           "python": ">=3.11"
@@ -1457,7 +1501,7 @@
   {
     "id": "laravel-base",
     "name": "Laravel Base",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Laravel PHP framework project. Provides a foundation for Laravel applications with MVC architecture, Eloquent ORM, and Blade templating. Packages pinned to laravel/framework v11.0.0 (verified 2026-09-06).",
     "requires": [],
     "provides": [
@@ -1584,6 +1628,14 @@
       },
       {
         "version": "1.0.3",
+        "status": "stable",
+        "compatibility": {
+          "laravel": ">=11 <12",
+          "php": ">=8.2"
+        }
+      },
+      {
+        "version": "1.0.4",
         "status": "stable",
         "compatibility": {
           "laravel": ">=11 <12",
@@ -1723,7 +1775,7 @@
   {
     "id": "mongodb",
     "name": "MongoDB Database",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "MongoDB database integration via Docker and native driver. Includes Docker Compose configuration and connection utilities. No-ORM approach for maximum flexibility.",
     "requires": [
       "nextjs-base"
@@ -1774,13 +1826,21 @@
           "nextjs": ">=16 <17",
           "react": ">=19 <20"
         }
+      },
+      {
+        "version": "1.0.2",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
       }
     ]
   },
   {
     "id": "mysql",
     "name": "MySQL Database",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "MySQL database integration via Docker and Prisma ORM. Includes Docker Compose configuration and Prisma schema for MySQL. Pair with the existing prisma component for the ORM.",
     "requires": [
       "nextjs-base"
@@ -1819,6 +1879,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -1866,7 +1934,7 @@
   {
     "id": "nestjs",
     "name": "NestJS Backend",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "description": "NestJS 12 backend project with TypeScript. Packages pinned to @nestjs/core@12.6.x (ESM packages; CommonJS apps continue to work via Node require(esm)).",
     "requires": [],
     "provides": [
@@ -2005,6 +2073,13 @@
       },
       {
         "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "node": ">=20.19"
+        }
+      },
+      {
+        "version": "2.1.2",
         "status": "stable",
         "compatibility": {
           "node": ">=20.19"
@@ -2394,7 +2469,7 @@
   {
     "id": "railway-hosting",
     "name": "Railway Hosting",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Railway hosting configuration for Next.js applications. Includes railway.toml configuration and deployment documentation. Railway provides simple, scalable hosting with built-in databases, monitoring, and CI/CD.",
     "requires": [
       "nextjs-base"
@@ -2431,6 +2506,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2485,7 +2568,7 @@
   {
     "id": "render-hosting",
     "name": "Render Hosting",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Render hosting configuration for Next.js applications. Includes render.yaml configuration and deployment documentation. Render provides simple, scalable cloud hosting with built-in databases, caching, and CI/CD.",
     "requires": [
       "nextjs-base"
@@ -2529,6 +2612,14 @@
       },
       {
         "version": "1.0.1",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.2",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2678,7 +2769,7 @@
   {
     "id": "sqlserver",
     "name": "SQL Server Database",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Microsoft SQL Server database integration via Docker. Includes Docker Compose configuration and connection utilities. Use with Prisma or other ORMs that support SQL Server.",
     "requires": [
       "nextjs-base"
@@ -2713,6 +2804,14 @@
     "releases": [
       {
         "version": "1.0.0",
+        "status": "stable",
+        "compatibility": {
+          "nextjs": ">=16 <17",
+          "react": ">=19 <20"
+        }
+      },
+      {
+        "version": "1.0.1",
         "status": "stable",
         "compatibility": {
           "nextjs": ">=16 <17",
@@ -2917,7 +3016,7 @@
   {
     "id": "svelte-base",
     "name": "SvelteKit Base",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "description": "Minimal SvelteKit 3 project with TypeScript. Packages pinned to @sveltejs/kit@3.5.x (verified 2026-12-12). Config now lives in vite.config.ts; $lib is now #lib.",
     "requires": [],
     "provides": [
@@ -2998,6 +3097,13 @@
       },
       {
         "version": "2.1.0",
+        "status": "stable",
+        "compatibility": {
+          "svelte": ">=5 <6"
+        }
+      },
+      {
+        "version": "2.1.1",
         "status": "stable",
         "compatibility": {
           "svelte": ">=5 <6"
@@ -3103,7 +3209,7 @@
   {
     "id": "vue-base",
     "name": "Vue Base",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "description": "Vue.js frontend project with Vue 3.5, Vite 8, Pinia 4, and Vue Router 5. Packages pinned to vue@3.5.47, vue-router@5.6.1, pinia@4.1.x, vite@8.4.x, vitest@5.1.x (verified 2026-12-12).",
     "requires": [],
     "provides": [
@@ -3249,6 +3355,13 @@
       },
       {
         "version": "2.1.1",
+        "status": "stable",
+        "compatibility": {
+          "vue": ">=3 <4"
+        }
+      },
+      {
+        "version": "2.1.2",
         "status": "stable",
         "compatibility": {
           "vue": ">=3 <4"
