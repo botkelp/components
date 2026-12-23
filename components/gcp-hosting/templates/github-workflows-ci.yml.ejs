@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# Least-privilege GITHUB_TOKEN. This workflow only installs dependencies and
+# builds; it never writes to the repository. Without this block the job
+# inherits the repository-default token scopes, which on many repositories
+# include write access - handed to `npm install`, which executes arbitrary
+# lifecycle scripts from the whole dependency tree.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Install and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # npm 10 (bundled with Node 22) fails on these pinned-only deps with
+      # "Cannot read properties of null (reading 'edgesOut')". npm 11 resolves them.
+      - run: npm install -g npm@11
+      - run: npm install
+      - run: npm run build
